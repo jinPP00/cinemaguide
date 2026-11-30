@@ -1,15 +1,15 @@
 {
-  "targetDate": "20261122",
-  "fetchedAt": "2026-11-23T06:07:57.016Z",
+  "targetDate": "20261129",
+  "fetchedAt": "2026-11-30T06:38:57.678Z",
   "movies": [
     {
       "rank": 1,
       "movieCd": "20247221",
       "name": "폭설",
       "openDate": "2026-11-18",
-      "audienceToday": 111489,
-      "audienceTotal": 423196,
-      "salesShare": 39.5,
+      "audienceToday": 85781,
+      "audienceTotal": 802931,
+      "salesShare": 29.8,
       "directors": [
         "박선우",
         "홍의정"
@@ -34,12 +34,39 @@
     },
     {
       "rank": 2,
+      "movieCd": "20264608",
+      "name": "헥스: 마녀왕국",
+      "openDate": "2026-11-25",
+      "audienceToday": 54095,
+      "audienceTotal": 162559,
+      "salesShare": 18.3,
+      "directors": [
+        "폰 비라선손",
+        "제이슨 핸드",
+        "조시 트리니다드"
+      ],
+      "actors": [
+        "헤일리 스테인펠드",
+        "라시다 존스"
+      ],
+      "genres": [
+        "애니메이션"
+      ],
+      "watchGrade": "전체관람가",
+      "runtime": 109,
+      "nations": [
+        "미국"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/60/tn_DPF034101.jpg"
+    },
+    {
+      "rank": 3,
       "movieCd": "20261807",
       "name": "극장판 치이카와: 인어 섬의 비밀",
       "openDate": "2026-09-30",
-      "audienceToday": 37808,
-      "audienceTotal": 3069420,
-      "salesShare": 13.1,
+      "audienceToday": 26880,
+      "audienceTotal": 3169487,
+      "salesShare": 9.3,
       "directors": [
         "오이카와 케이"
       ],
@@ -61,13 +88,41 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/55/tn_DPF033835.jpg"
     },
     {
-      "rank": 3,
+      "rank": 4,
+      "movieCd": "20244970",
+      "name": "슬픈 열대",
+      "openDate": "2026-11-25",
+      "audienceToday": 25487,
+      "audienceTotal": 133550,
+      "salesShare": 8.6,
+      "directors": [
+        "박훈정"
+      ],
+      "actors": [
+        "이신영",
+        "박유림",
+        "김명민",
+        "박해수",
+        "임백굉"
+      ],
+      "genres": [
+        "액션"
+      ],
+      "watchGrade": "청소년관람불가",
+      "runtime": 107,
+      "nations": [
+        "한국"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/65/tn_DPK026751.jpg"
+    },
+    {
+      "rank": 5,
       "movieCd": "20267121",
       "name": "헝거게임 50번째 추첨의 날",
       "openDate": "2026-11-18",
-      "audienceToday": 19531,
-      "audienceTotal": 91632,
-      "salesShare": 7.3,
+      "audienceToday": 11598,
+      "audienceTotal": 153644,
+      "salesShare": 4.3,
       "directors": [
         "프란시스 로렌스"
       ],
@@ -91,13 +146,13 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/60/tn_DPF034094.jpg"
     },
     {
-      "rank": 4,
+      "rank": 6,
       "movieCd": "20264957",
       "name": "폴2: 데드포인트",
       "openDate": "2026-11-11",
-      "audienceToday": 18443,
-      "audienceTotal": 240826,
-      "salesShare": 6.5,
+      "audienceToday": 6742,
+      "audienceTotal": 276693,
+      "salesShare": 2.4,
       "directors": [
         "마이클 스피어리그",
         "피터 스피어이그"
@@ -121,13 +176,13 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/62/tn_DPF034209.jpg"
     },
     {
-      "rank": 5,
+      "rank": 7,
       "movieCd": "20268264",
       "name": "임영웅ㅣ아임 히어로 더 스타디움 2",
       "openDate": "2026-11-18",
-      "audienceToday": 10395,
-      "audienceTotal": 61861,
-      "salesShare": 10.2,
+      "audienceToday": 6022,
+      "audienceTotal": 93331,
+      "salesShare": 5.6,
       "directors": [
         "송두선",
         "오윤동"
@@ -146,140 +201,88 @@
       "posterUrl": null
     },
     {
-      "rank": 6,
-      "movieCd": "20167904",
-      "name": "라라랜드",
-      "openDate": "2016-12-07",
-      "audienceToday": 7334,
-      "audienceTotal": 3903541,
-      "salesShare": 2.9,
+      "rank": 8,
+      "movieCd": "20050082",
+      "name": "이터널 선샤인",
+      "openDate": "2005-11-10",
+      "audienceToday": 5126,
+      "audienceTotal": 614784,
+      "salesShare": 2.2,
       "directors": [
-        "데이미언 셔젤"
+        "미셸 공드리"
       ],
       "actors": [
-        "엠마 스톤",
-        "라이언 고슬링",
-        "핀 위트록",
-        "J.K. 시몬스",
-        "로즈마리 드윗"
+        "짐 캐리",
+        "케이트 윈슬렛",
+        "커스틴 던스트",
+        "마크 러팔로",
+        "일라이저 우드"
       ],
       "genres": [
-        "드라마",
-        "뮤지컬",
         "멜로/로맨스"
       ],
-      "watchGrade": "12세이상관람가",
-      "runtime": 127,
+      "watchGrade": "15세관람가",
+      "runtime": 107,
       "nations": [
         "미국"
       ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/63/tn_DPF034250.jpg"
-    },
-    {
-      "rank": 7,
-      "movieCd": "20267846",
-      "name": "극장판 마카앤로니: 기억탐험 대소동!",
-      "openDate": "2026-11-14",
-      "audienceToday": 7303,
-      "audienceTotal": 41101,
-      "salesShare": 2.4,
-      "directors": [
-        "우경민"
-      ],
-      "actors": [],
-      "genres": [
-        "애니메이션"
-      ],
-      "watchGrade": "전체관람가",
-      "runtime": 71,
-      "nations": [
-        "한국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/59/tn_DPK026547.jpg"
-    },
-    {
-      "rank": 8,
-      "movieCd": "20259894",
-      "name": "최종면접",
-      "openDate": "2026-11-04",
-      "audienceToday": 6518,
-      "audienceTotal": 325272,
-      "salesShare": 2.4,
-      "directors": [
-        "김정훈"
-      ],
-      "actors": [
-        "조이현",
-        "김재원",
-        "신승호",
-        "강유석",
-        "곽동연"
-      ],
-      "genres": [
-        "미스터리"
-      ],
-      "watchGrade": "15세이상관람가",
-      "runtime": 107,
-      "nations": [
-        "한국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/58/tn_DPK026465.jpg"
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/64/tn_DPF034355.jpg"
     },
     {
       "rank": 9,
-      "movieCd": "20267697",
-      "name": "명탐정 코난: 30호 살인 사건",
-      "openDate": "2026-11-05",
-      "audienceToday": 5068,
-      "audienceTotal": 199460,
-      "salesShare": 1.8,
+      "movieCd": "20158492",
+      "name": "진격의 거인: 자유의 날개",
+      "openDate": "2015-12-10",
+      "audienceToday": 3579,
+      "audienceTotal": 25162,
+      "salesShare": 1.5,
       "directors": [
-        "카마나카 노부하루"
+        "아라키 테츠로"
       ],
       "actors": [
-        "타카야마 미나미",
-        "야마구치 캇페이"
+        "카지 유키",
+        "이시카와 유이",
+        "이노우에 마리나",
+        "카미야 히로시",
+        "오노 다이스케"
       ],
       "genres": [
         "애니메이션",
-        "액션",
-        "미스터리"
+        "판타지"
       ],
-      "watchGrade": "12세이상관람가",
-      "runtime": 93,
+      "watchGrade": "15세이상관람가",
+      "runtime": 120,
       "nations": [
         "일본"
       ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/61/tn_DPF034138.jpg"
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/63/tn_DPF034247.jpg"
     },
     {
       "rank": 10,
-      "movieCd": "20264481",
-      "name": "모자 쓴 고양이",
-      "openDate": "2026-11-06",
-      "audienceToday": 3576,
-      "audienceTotal": 66730,
+      "movieCd": "20263271",
+      "name": "미트 페어런츠 4",
+      "openDate": "2026-11-25",
+      "audienceToday": 3337,
+      "audienceTotal": 24118,
       "salesShare": 1.1,
       "directors": [
-        "알레산드로 칼로니",
-        "에리카 리비노자"
+        "존 햄버그"
       ],
       "actors": [
-        "조정석",
-        "사성웅",
-        "배정미",
-        "여민정",
-        "석승훈"
+        "로버트 드 니로",
+        "벤 스틸러",
+        "아리아나 그란데",
+        "오웬 윌슨"
       ],
       "genres": [
-        "애니메이션"
+        "코미디"
       ],
-      "watchGrade": "전체관람가",
-      "runtime": 106,
+      "watchGrade": "12세이상관람가",
+      "runtime": 105,
       "nations": [
         "미국"
       ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/61/tn_DPF034154.jpg"
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/61/tn_DPF034163.jpg"
     }
   ]
 }
