@@ -5,8 +5,7 @@ import { guidePath, GUIDES } from '@/lib/paths';
 import { brandProfiles, fareInsight, won } from '@/lib/fares';
 import { SITE } from '@/lib/site';
 import { brandThemeVars } from '@/lib/colors';
-import type { CSSProperties, ReactNode } from 'react';
-import { IconChart, IconClapper, IconCoin, IconCar, IconPercent, IconPin, IconSparkle, IconTicket } from './icons';
+import type { CSSProperties } from 'react';
 import BranchQuickSearch, { type SearchableBranch } from './BranchQuickSearch';
 import FaqList from './FaqList';
 import { howToJsonLd, jsonLdScript, webPageJsonLd } from '@/lib/jsonld';
@@ -58,20 +57,20 @@ export default function HomePage() {
       specialScreens: b.specialScreens,
     }));
 
-  const stats: { icon: ReactNode; label: string; value: string }[] = [
-    { icon: <IconClapper />, label: '전국 지점', value: `${total}곳` },
-    { icon: <IconSparkle />, label: '특별관 있는 곳', value: `${specialBranches}곳` },
-    { icon: <IconTicket />, label: '평일 대표 요금', value: weekdayFare != null ? won(weekdayFare) : '-' },
-    { icon: <IconPin />, label: '시도', value: `${sidoCount}곳` },
+  const stats: { label: string; value: string }[] = [
+    { label: '전국 지점', value: `${total}곳` },
+    { label: '특별관 있는 곳', value: `${specialBranches}곳` },
+    { label: '평일 대표 요금', value: weekdayFare != null ? won(weekdayFare) : '-' },
+    { label: '시도', value: `${sidoCount}곳` },
   ];
 
-  // 안내 페이지: 무엇을 볼 수 있는지 두 줄로, 카드마다 다른 연한 바탕색
+  // 안내 페이지 목록. 카드마다 다른 파스텔 색과 큰 아이콘을 달던 것을 한 장짜리 목록으로 줄였다
   const guides = [
-    { href: guidePath(GUIDES.fares), label: '관람료 비교', title: ['브랜드·시간대별', '일반관 요금'], tone: 'blue', icon: <IconCoin /> },
-    { href: guidePath(GUIDES.screens), label: '특별관', title: ['IMAX·4DX·돌비', `있는 지점 ${specialBranches}곳`], tone: 'purple', icon: <IconSparkle /> },
-    { href: guidePath(GUIDES.parking), label: '주차', title: ['무료 시간과', '정산 방법'], tone: 'green', icon: <IconCar /> },
-    { href: guidePath(GUIDES.discounts), label: '할인·우대', title: ['조조·심야 요금,', '청소년·경로 우대'], tone: 'pink', icon: <IconPercent /> },
-    { href: guidePath(GUIDES.boxoffice), label: '박스오피스', title: ['하루 관객 수 기준', '1~10위'], tone: 'orange', icon: <IconChart /> },
+    { href: guidePath(GUIDES.fares), label: '관람료 비교', desc: '브랜드·지역·시간대별 일반관 2D 성인 요금' },
+    { href: guidePath(GUIDES.screens), label: '특별관', desc: `IMAX·4DX·돌비 시네마가 있는 지점 ${specialBranches}곳과 추가 요금` },
+    { href: guidePath(GUIDES.parking), label: '주차', desc: '무료 주차 시간, 인증 방법, 백화점 영수증 합산' },
+    { href: guidePath(GUIDES.discounts), label: '할인·우대', desc: '조조·심야 요금, 청소년·경로·장애인 우대와 증빙' },
+    { href: guidePath(GUIDES.boxoffice), label: '박스오피스', desc: '영화진흥위원회 집계 하루 관객 수 기준 1~10위' },
   ];
 
   return (
@@ -82,24 +81,16 @@ export default function HomePage() {
         dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd('/', dataGeneratedAt.toISOString()), homeHowTo)}
       />
       <div className="home-intro">
-        <span className="home-badge" aria-hidden="true">
-          <IconClapper />
-        </span>
         <h1>전국 영화관 지점안내</h1>
         <p className="guide-lead">
           CGV·롯데시네마·메가박스 {total}개 지점의 주소, 가는 길, 주차, 관람료. 상영시간표와 예매는 각
           영화관 공식 사이트로 연결해요.
         </p>
-        <dl className="stat-tiles">
+        <dl className="stat-row">
           {stats.map((s) => (
-            <div className="stat-tile" key={s.label}>
-              <span className="stat-icon" aria-hidden="true">
-                {s.icon}
-              </span>
-              <div>
-                <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
-              </div>
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -121,12 +112,13 @@ export default function HomePage() {
                 style={brandThemeVars(b.key) as CSSProperties}
               >
                 <div className="brand-card-tile">
-                  <span className="brand-card-badge">특별관 {specialCount}곳</span>
                   <span className="brand-card-mark">{b.name}</span>
                 </div>
-                <div className="brand-card-name">{b.name} · 전국 {sidos}개 시도</div>
                 <div className="brand-card-figure">
                   지점 <em>{b.count}곳</em>
+                </div>
+                <div className="brand-card-name">
+                  {sidos}개 시도 · 특별관 {specialCount}곳
                 </div>
               </Link>
             );
@@ -136,19 +128,12 @@ export default function HomePage() {
 
       <section className="section" aria-labelledby="compare">
         <h2 id="compare">요금·특별관·주차 안내</h2>
-        <ul className="feature-cards">
+        <ul className="guide-index">
           {guides.map((g) => (
             <li key={g.href}>
-              <Link href={g.href} className={`feature-card feature-card--${g.tone}`}>
-                <span className="feature-label">{g.label}</span>
-                <span className="feature-title">
-                  {g.title[0]}
-                  <br />
-                  {g.title[1]}
-                </span>
-                <span className="feature-icon" aria-hidden="true">
-                  {g.icon}
-                </span>
+              <Link href={g.href}>
+                <span className="guide-index-title">{g.label}</span>
+                <span className="guide-index-desc">{g.desc}</span>
               </Link>
             </li>
           ))}

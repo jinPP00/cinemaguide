@@ -445,18 +445,6 @@ a.brand-card:hover .brand-card-tile {
   color: var(--brand-fg, var(--ink));
 }
 
-.brand-card-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #fff;
-  background: var(--accent-strong);
-}
-
 .brand-card-name {
   margin-top: 12px;
   font-size: 0.9rem;
@@ -486,7 +474,7 @@ a.brand-card:hover .brand-card-tile {
   font-weight: 600;
   line-height: 1.6;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 0;
   background: var(--tile);
   color: var(--ink-soft);
@@ -512,13 +500,13 @@ a.brand-card:hover .brand-card-tile {
   display: inline-block;
   padding: 7px 12px;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 500;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--tile);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px rgba(25, 31, 40, 0.055);
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .chip:hover {
@@ -628,22 +616,6 @@ a.brand-card:hover .brand-card-tile {
   text-align: center;
 }
 
-.home-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: var(--accent-strong);
-  color: #fff;
-}
-
-.home-badge svg {
-  width: 32px;
-  height: 32px;
-}
-
 .home-intro h1 {
   margin-top: 18px;
 }
@@ -663,56 +635,6 @@ a.brand-card:hover .brand-card-tile {
 
 .home-intro .quick-search-shell {
   text-align: left;
-}
-
-.stat-tiles {
-  margin: 28px 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  text-align: left;
-}
-
-.stat-tile {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: var(--radius-sm);
-  background: var(--peach);
-  border: 1px solid rgba(242, 85, 27, 0.13);
-  box-shadow: var(--shadow);
-}
-
-.stat-icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--accent-strong);
-  color: #fff;
-}
-
-.stat-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.stat-tile dt {
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-}
-
-.stat-tile dd {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 
 .quick-search-shell {
@@ -912,104 +834,6 @@ a.brand-card:hover .brand-card-tile {
 
 .quick-search-arrow {
   color: var(--ink-faint);
-}
-
-.home-heading {
-  text-align: center;
-}
-
-.home-heading + .section-kicker {
-  text-align: center;
-}
-
-.feature-cards {
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(164px, 1fr);
-  gap: 14px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.feature-cards::-webkit-scrollbar {
-  display: none;
-}
-
-.feature-cards li {
-  scroll-snap-align: start;
-}
-
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  height: 100%;
-  padding: 24px 18px 26px;
-  border-radius: var(--radius);
-  background: var(--tint, #eef3ff);
-  box-shadow: inset 0 0 0 1px rgba(25, 31, 40, 0.05), 0 4px 14px rgba(25, 31, 40, 0.03);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.feature-card:hover {
-  box-shadow: inset 0 0 0 1px rgba(25, 31, 40, 0.08), 0 10px 24px rgba(25, 31, 40, 0.07);
-  text-decoration: none;
-}
-
-.feature-label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-faint);
-}
-
-.feature-title {
-  margin-top: 6px;
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.feature-icon {
-  margin-top: auto;
-  padding-top: 22px;
-  color: var(--tint-ink, #3b6fe0);
-}
-
-.feature-icon svg {
-  width: 64px;
-  height: 64px;
-}
-
-.feature-card--blue {
-  --tint: #eaf1ff;
-  --tint-ink: #3d6fe0;
-}
-
-.feature-card--pink {
-  --tint: #ffedf1;
-  --tint-ink: #e0486e;
-}
-
-.feature-card--green {
-  --tint: #e8f7ec;
-  --tint-ink: #2f9e5b;
-}
-
-.feature-card--purple {
-  --tint: #f1edff;
-  --tint-ink: #6b52d6;
-}
-
-.feature-card--orange {
-  --tint: #fff1e6;
-  --tint-ink: #e5620b;
 }
 
 /* 5. Brand Hub & Sido Directories */
@@ -1407,12 +1231,9 @@ a.brand-card:hover .brand-card-tile {
 }
 
 .transit-card-head svg {
-  padding: 6px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-soft);
 }
 
 .transit-bullets {
@@ -1492,10 +1313,10 @@ a.brand-card:hover .brand-card-tile {
 .tb-route {
   display: inline-block;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--tile);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -2421,12 +2242,6 @@ a.brand-card:hover .brand-card-tile {
   }
 }
 
-@media (max-width: 860px) {
-  .stat-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 720px) {
   .site-header .inner {
     flex-direction: column;
@@ -2567,13 +2382,6 @@ a.brand-card:hover .brand-card-tile {
 
   .brand-card .brand-card-mark {
     font-size: 1rem;
-  }
-
-  .brand-card .brand-card-badge {
-    top: 6px;
-    left: 6px;
-    padding: 1px 6px;
-    font-size: 0.66rem;
   }
 
   .brand-card .brand-card-name {
@@ -2739,22 +2547,6 @@ a.brand-card:hover .brand-card-tile {
   }
 }
 
-@media (max-width: 400px) {
-  .stat-tile {
-    padding: 14px;
-    gap: 10px;
-  }
-
-  .stat-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .stat-tile dd {
-    font-size: 1.1rem;
-  }
-}
-
 /* 10. 본문 문단 조판
  * 줄글은 양쪽정렬로 오른쪽 끝을 맞춘다. 양쪽정렬에서 keep-all을 쓰면 좁은 화면에서
  * 어절 사이가 크게 벌어지므로 줄글에서는 일반 줄바꿈을 쓰고, 짧은 칸·칩·제목만
@@ -2850,10 +2642,6 @@ a.brand-card:hover .brand-card-tile {
   .faq-item dt {
     font-size: 1rem;
     line-height: 1.5;
-  }
-
-  .brand-card .brand-card-badge {
-    font-size: 0.82rem;
   }
 
   /* 화면 폭에 맞추는 표 */
@@ -3021,4 +2809,139 @@ a.brand-card:hover .brand-card-tile {
   margin: 8px 0 0;
   font-size: 0.94rem;
   color: var(--ink-faint);
+}
+
+/* 12. 홈 숫자 줄과 안내 목록
+ * 숫자는 아이콘·색 면 없이 라벨과 숫자만, 한 장 안에서 선으로 나눈다.
+ * 안내 목록은 제목 | 한 줄 설명 | 화살표. */
+.stat-row {
+  margin: 28px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 720px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+.stat-row > div {
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.stat-row > div + div {
+  border-left: 1px solid var(--hairline);
+}
+
+.stat-row dt {
+  font-size: 0.86rem;
+  color: var(--ink-faint);
+}
+
+.stat-row dd {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-index {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 24px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.guide-index li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.guide-index a {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 16px 0;
+}
+
+.guide-index a::after {
+  content: '→';
+  color: var(--ink-faint);
+  transition: color 0.15s ease;
+}
+
+.guide-index a:hover {
+  text-decoration: none;
+}
+
+.guide-index a:hover .guide-index-title,
+.guide-index a:hover::after {
+  color: var(--accent-ink);
+}
+
+.guide-index-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-index-desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.brand-card .brand-card-name {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+.brand-card .brand-card-figure {
+  margin-top: 12px;
+}
+
+/* 본문 강조 글씨도 600까지 */
+strong,
+b,
+th {
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-row > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stat-row > div:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .guide-index {
+    padding: 0 18px;
+  }
+
+  .guide-index a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .guide-index-desc {
+    grid-column: 1;
+  }
+
+  .guide-index a::after {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .brand-card .brand-card-name {
+    display: block;
+    font-size: 0.84rem;
+    text-align: center;
+  }
 }
