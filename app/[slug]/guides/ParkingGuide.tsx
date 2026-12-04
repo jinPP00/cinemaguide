@@ -125,7 +125,7 @@ export default function ParkingGuidePage() {
           출구에서 차량 번호를 자동으로 읽는 주차장이 많아서, 나가기 전에 미리 등록해 두어야 해요.
         </p>
         <div className="data-table-shell">
-          <table className="data-table">
+          <table className="data-table data-table--stack">
             <thead>
               <tr>
                 <th scope="col">방법</th>
@@ -136,23 +136,23 @@ export default function ParkingGuidePage() {
             <tbody>
               <tr>
                 <th scope="row">로비 키오스크·티켓판매기</th>
-                <td>매표소 근처 태블릿이나 발권기에서 차량 번호 4자리를 넣고 종이·모바일 티켓 바코드를 찍어요.</td>
-                <td>영화가 끝난 직후에는 줄이 길어서 입장 전에 해 두는 게 편해요.</td>
+                <td data-label="어디서, 어떻게">매표소 근처 태블릿이나 발권기에서 차량 번호 4자리를 넣고 종이·모바일 티켓 바코드를 찍어요.</td>
+                <td data-label="주의할 점">영화가 끝난 직후에는 줄이 길어서 입장 전에 해 두는 게 편해요.</td>
               </tr>
               <tr>
                 <th scope="row">모바일 앱</th>
-                <td>공식 앱의 모바일 티켓 화면에서 &lsquo;주차 인증&rsquo;을 눌러 차량 번호를 넣어요.</td>
-                <td>입차 기록이 주차장 시스템에 올라간 뒤(보통 10~15분 후)부터 등록돼요.</td>
+                <td data-label="어디서, 어떻게">공식 앱의 모바일 티켓 화면에서 &lsquo;주차 인증&rsquo;을 눌러 차량 번호를 넣어요.</td>
+                <td data-label="주의할 점">입차 기록이 주차장 시스템에 올라간 뒤(보통 10~15분 후)부터 등록돼요.</td>
               </tr>
               <tr>
                 <th scope="row">주차장 무인정산기</th>
-                <td>엘리베이터 앞이나 주차장 층의 정산기에서 차량 번호를 찾고 티켓 바코드를 찍어요.</td>
-                <td>무료 시간을 넘겼다면 그 자리에서 카드로 초과 요금을 내야 출구 차단기가 열려요.</td>
+                <td data-label="어디서, 어떻게">엘리베이터 앞이나 주차장 층의 정산기에서 차량 번호를 찾고 티켓 바코드를 찍어요.</td>
+                <td data-label="주의할 점">무료 시간을 넘겼다면 그 자리에서 카드로 초과 요금을 내야 출구 차단기가 열려요.</td>
               </tr>
               <tr>
                 <th scope="row">매표소·직원</th>
-                <td>매표소·매점 직원에게 차량 번호를 말하거나, 출구 정산소에서 그날 티켓을 보여 줘요.</td>
-                <td>기계식 주차타워나 발레 주차를 쓰는 지점은 주차권에 도장을 받거나 입차증이 필요한지 확인하세요.</td>
+                <td data-label="어디서, 어떻게">매표소·매점 직원에게 차량 번호를 말하거나, 출구 정산소에서 그날 티켓을 보여 줘요.</td>
+                <td data-label="주의할 점">기계식 주차타워나 발레 주차를 쓰는 지점은 주차권에 도장을 받거나 입차증이 필요한지 확인하세요.</td>
               </tr>
             </tbody>
           </table>

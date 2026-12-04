@@ -112,7 +112,7 @@ export default function DiscountGuidePage() {
           평일 2D 일반관, 지점 요금표에서 가장 흔한 금액이에요. 조조는 평일 일반 시간대보다 중앙값으로 {won(insight.morningDiscount)} 낮아요.
         </p>
         <div className="data-table-shell">
-          <table className="data-table data-table--fare">
+          <table className="data-table data-table--fare data-table--stack">
             <thead>
               <tr>
                 <th scope="col">브랜드</th>
@@ -129,10 +129,10 @@ export default function DiscountGuidePage() {
                     <Link className="guide-inline-link" href={brandPath(b.segment)}>{b.name}</Link>
                     <span className="subline">조조 표기: {b.morningLabel}</span>
                   </th>
-                  <td className="num">{b.weekdayAdult != null ? won(b.weekdayAdult) : '-'}</td>
-                  <td><span className="num">{b.morningCommon != null ? won(b.morningCommon) : '-'}</span><span className="subline">{b.morningBranches}곳</span></td>
-                  <td className="num">{b.youthCommon != null ? won(b.youthCommon) : '-'}</td>
-                  <td className="num">{b.nightBranches > 0 ? `${b.nightBranches}곳` : '요금표에 없음'}</td>
+                  <td data-label="평일 일반(성인)" className="num">{b.weekdayAdult != null ? won(b.weekdayAdult) : '-'}</td>
+                  <td data-label="평일 조조·모닝(성인)"><span className="num">{b.morningCommon != null ? won(b.morningCommon) : '-'}</span><span className="subline">{b.morningBranches}곳</span></td>
+                  <td data-label="평일 일반(청소년)" className="num">{b.youthCommon != null ? won(b.youthCommon) : '-'}</td>
+                  <td data-label="심야 편성 지점" className="num">{b.nightBranches > 0 ? `${b.nightBranches}곳` : '요금표에 없음'}</td>
                 </tr>
               ))}
             </tbody>
@@ -166,7 +166,7 @@ export default function DiscountGuidePage() {
           우대 요금으로 온라인 예매를 했어도 입장하거나 발권할 때 증빙을 보여 달라고 할 수 있어요.
         </p>
         <div className="data-table-shell">
-          <table className="data-table">
+          <table className="data-table data-table--stack">
             <thead>
               <tr>
                 <th scope="col">구분</th>
@@ -177,23 +177,23 @@ export default function DiscountGuidePage() {
             <tbody>
               <tr>
                 <th scope="row">청소년</th>
-                <td>만 7세~만 18세 (초·중·고등학생 나이)</td>
-                <td>학생증, 청소년증, 여권, 주민등록등·초본처럼 생년월일이 나온 서류</td>
+                <td data-label="대상">만 7세~만 18세 (초·중·고등학생 나이)</td>
+                <td data-label="보여 줄 것">학생증, 청소년증, 여권, 주민등록등·초본처럼 생년월일이 나온 서류</td>
               </tr>
               <tr>
                 <th scope="row">경로</th>
-                <td>만 65세 이상 본인 (롯데시네마 요금표 기준 일반 2D {brandConcessions.find((b) => b.key === 'lotte')?.seniorCommon != null ? won(brandConcessions.find((b) => b.key === 'lotte')!.seniorCommon!) : '우대가'} 등)</td>
-                <td>주민등록증, 운전면허증, 경로우대증 같은 신분증</td>
+                <td data-label="대상">만 65세 이상 본인 (롯데시네마 요금표 기준 일반 2D {brandConcessions.find((b) => b.key === 'lotte')?.seniorCommon != null ? won(brandConcessions.find((b) => b.key === 'lotte')!.seniorCommon!) : '우대가'} 등)</td>
+                <td data-label="보여 줄 것">주민등록증, 운전면허증, 경로우대증 같은 신분증</td>
               </tr>
               <tr>
                 <th scope="row">장애인</th>
-                <td>장애인 복지카드가 있는 사람 (동반 1인까지 같은 요금인지는 장애 정도에 따라 다름)</td>
-                <td>장애인 복지카드 또는 모바일 장애인등록증</td>
+                <td data-label="대상">장애인 복지카드가 있는 사람 (동반 1인까지 같은 요금인지는 장애 정도에 따라 다름)</td>
+                <td data-label="보여 줄 것">장애인 복지카드 또는 모바일 장애인등록증</td>
               </tr>
               <tr>
                 <th scope="row">국가유공자</th>
-                <td>국가유공자·독립유공자와 유족증이 있는 사람</td>
-                <td>국가유공자증, 유족증 같은 보훈부 발급 증서</td>
+                <td data-label="대상">국가유공자·독립유공자와 유족증이 있는 사람</td>
+                <td data-label="보여 줄 것">국가유공자증, 유족증 같은 보훈부 발급 증서</td>
               </tr>
             </tbody>
           </table>

@@ -164,7 +164,7 @@ export default async function SidoPage({
           지점별 성인 평일·주말 요금, 무료 주차 조건, 특별관을 한 표에 모았어요. 지점 이름을 누르면 교통편과 시간대별 요금표가 나와요.
         </p>
         <div className="data-table-shell">
-          <table className="data-table data-table--fare">
+          <table className="data-table data-table--fare data-table--stack">
             <thead>
               <tr>
                 <th scope="col">지점명</th>
@@ -186,7 +186,7 @@ export default async function SidoPage({
                       <Link className="guide-inline-link" href={branchPath(b)}>{b.name}</Link>
                       <span className="subline">{b.sigungu ?? sido}{b.status !== '운영중' ? ` · ${b.status}` : ''}</span>
                     </th>
-                    <td>
+                    <td data-label="평일·주말 요금">
                       {bf ? (
                         <>
                           평일 {won(bf.weekdayAdult)} · 주말 {won(bf.weekendAdult)}
@@ -199,8 +199,8 @@ export default async function SidoPage({
                         <span className="muted">{b.status !== '운영중' ? b.status : '요금표 없음'}</span>
                       )}
                     </td>
-                    <td>{formatBranchParking(b)}</td>
-                    <td>
+                    <td data-label="주차">{formatBranchParking(b)}</td>
+                    <td data-label="특별관·규모">
                       {isOperating(b) && b.specialScreens.length > 0
                         ? b.specialScreens.join(', ')
                         : '일반 상영관'}

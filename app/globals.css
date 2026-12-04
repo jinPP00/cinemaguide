@@ -17,7 +17,7 @@
   --max: 1080px;
   --ink: #191f28;
   --ink-soft: #4e5968;
-  --ink-faint: #8b95a1;
+  --ink-faint: #6b7684;
   --canvas: #ffffff;
   --surface: #faf8f5;
   --tile: #f3f4f6;
@@ -2743,6 +2743,208 @@ a.brand-card:hover .brand-card-tile {
 
   .stat-tile dd {
     font-size: 1.1rem;
+  }
+}
+
+/* 10. 본문 문단 조판
+ * 줄글은 양쪽정렬로 오른쪽 끝을 맞춘다. 양쪽정렬에서 keep-all을 쓰면 좁은 화면에서
+ * 어절 사이가 크게 벌어지므로 줄글에서는 일반 줄바꿈을 쓰고, 짧은 칸·칩·제목만
+ * keep-all을 유지한다. */
+.prose p,
+.prose li,
+.guide-lead,
+.guide-copy,
+.lead,
+.faq-item dd,
+.note {
+  text-align: justify;
+  text-justify: inter-character;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 11. 모바일 가독성 (폭 640px 이하)
+ * - 표는 가로 스크롤 대신 화면 폭에 맞춘다(고정 min-width 해제).
+ * - 글이 긴 표(data-table--stack)는 한 줄을 카드 하나로 쌓고, 칸마다 열 제목을
+ *   data-label로 붙여 보여 준다.
+ * - 본문은 16px, 보조 글자는 대비를 높인 회색으로. */
+@media (max-width: 640px) {
+  .guide-lead,
+  .guide-copy,
+  .lead,
+  .section .prose p,
+  .section .prose li,
+  .faq-item dd {
+    font-size: 1rem;
+    line-height: 1.78;
+  }
+
+  .section-kicker {
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+
+  .faq-item {
+    padding: 18px 18px;
+  }
+
+  .faq-item dt {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .brand-card .brand-card-badge {
+    font-size: 0.72rem;
+  }
+
+  /* 화면 폭에 맞추는 표 */
+  .data-table,
+  .data-table--brand-compare,
+  .data-table--nearby,
+  .data-table--region {
+    min-width: 0;
+  }
+
+  .data-table {
+    font-size: 0.9rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px 10px;
+  }
+
+  .data-table th:first-child,
+  .data-table td:first-child {
+    padding-left: 14px;
+  }
+
+  .data-table th:last-child,
+  .data-table td:last-child {
+    padding-right: 14px;
+  }
+
+  .data-table thead th {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .data-table .subline,
+  .fare-note {
+    font-size: 0.84rem;
+  }
+
+  /* "11,000원 ~ 16,000원" 같은 범위가 한 줄을 고집해 표가 넘치지 않게, 금액 단위로는
+     안 끊기고(keep-all) 물결 앞뒤에서만 줄을 바꾼다 */
+  .data-table td.num,
+  .data-table td {
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .data-table thead th {
+    font-size: 0.84rem;
+  }
+
+  .parking-groups dt,
+  .screen-notes dt,
+  .ticket-stub dt {
+    font-size: 0.86rem;
+  }
+
+  /* 소개·문의·정책 문서 속 표 */
+  .prose table {
+    font-size: 0.88rem;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 8px 9px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .source-list dt {
+    font-size: 0.84rem;
+  }
+
+  /* 카드로 쌓는 표 */
+  .data-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .data-table--stack,
+  .data-table--stack tbody,
+  .data-table--stack tr {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table--stack tbody tr {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .data-table--stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table-shell .data-table.data-table--stack th,
+  .data-table-shell .data-table.data-table--stack td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .data-table-shell .data-table.data-table--stack tbody th {
+    margin-bottom: 8px;
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+
+  /* 열 제목은 왼쪽에 고정하고, 칸 안 내용(금액 + 보조 줄 등)은 오른쪽에서 그대로 흐른다 */
+  .data-table-shell .data-table.data-table--stack td {
+    position: relative;
+    padding: 4px 0 4px calc(6.4em + 12px);
+    min-height: 1.6em;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table-shell .data-table.data-table--stack td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 6.4em;
+    color: var(--ink-faint);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.95;
+  }
+
+  .data-table-shell .data-table.data-table--stack td .subline {
+    display: inline;
+    margin: 0 0 0 6px;
+  }
+
+  .data-table-shell .data-table.data-table--stack td.muted {
+    color: var(--ink-soft);
   }
 }
 

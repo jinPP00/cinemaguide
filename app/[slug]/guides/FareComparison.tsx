@@ -101,7 +101,7 @@ export default function FareComparisonPage() {
         <h2 id="branch-range">브랜드별 지점 요금 범위</h2>
         <p className="section-kicker">평일 일반 시간대, 성인 기준이에요. 일반관이 없는 지점은 그 지점의 기본 상영관 요금을 쓰고 상영관 이름을 함께 적었어요.</p>
         <div className="data-table-shell">
-          <table className="data-table data-table--fare">
+          <table className="data-table data-table--fare data-table--stack">
             <thead>
               <tr>
                 <th scope="col">브랜드</th>
@@ -114,15 +114,15 @@ export default function FareComparisonPage() {
               {extremes.map((row) => (
                 <tr key={row.brand}>
                   <th scope="row">{row.brandName}</th>
-                  <td className="text">
+                  <td data-label="요금이 낮은 지점" className="text">
                     <Link className="guide-inline-link" href={branchPath(row.cheapest.branch)}>{row.cheapest.branch.name}</Link> · {won(row.cheapest.adult)}
                     <span className="subline">{row.cheapest.label}</span>
                   </td>
-                  <td className="text">
+                  <td data-label="요금이 높은 지점" className="text">
                     <Link className="guide-inline-link" href={branchPath(row.priciest.branch)}>{row.priciest.branch.name}</Link> · {won(row.priciest.adult)}
                     <span className="subline">{row.priciest.label}</span>
                   </td>
-                  <td className="num">{won(row.spread)}</td>
+                  <td data-label="범위" className="num">{won(row.spread)}</td>
                 </tr>
               ))}
             </tbody>
@@ -215,7 +215,7 @@ export default function FareComparisonPage() {
           <h2 id="screen-gap">특별관 추가요금</h2>
           <p className="section-kicker">같은 지점 기본관의 평일 일반 시간대 성인 요금과 비교했어요. 요금을 확인한 지점이 3곳 이상인 특별관만 넣었어요.</p>
           <div className="data-table-shell">
-            <table className="data-table data-table--fare">
+            <table className="data-table data-table--fare data-table--stack">
               <thead>
                 <tr>
                   <th scope="col">상영관</th>
@@ -228,9 +228,9 @@ export default function FareComparisonPage() {
                 {pricedScreens.slice(0, 8).map((screen) => (
                   <tr key={screen.kind.name}>
                     <th scope="row">{screen.kind.name}</th>
-                    <td className="text">{screen.brandNames.join(' · ')}</td>
-                    <td className="num">{screen.branchCount}곳</td>
-                    <td className="num">{formatExtra(screen)}</td>
+                    <td data-label="브랜드" className="text">{screen.brandNames.join(' · ')}</td>
+                    <td data-label="운영 지점" className="num">{screen.branchCount}곳</td>
+                    <td data-label="추가요금" className="num">{formatExtra(screen)}</td>
                   </tr>
                 ))}
               </tbody>

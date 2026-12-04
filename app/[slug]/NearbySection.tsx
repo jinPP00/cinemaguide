@@ -20,7 +20,7 @@ export default function NearbySection({ branch }: { branch: Branch }) {
       </p>
 
       <div className="data-table-shell">
-        <table className="data-table data-table--nearby">
+        <table className="data-table data-table--nearby data-table--stack">
           <thead>
             <tr>
               <th scope="col">영화관</th>
@@ -33,9 +33,9 @@ export default function NearbySection({ branch }: { branch: Branch }) {
             {nearby.map(({ branch: other, km }) => (
               <tr key={other.id}>
                 <th scope="row"><Link className="guide-inline-link" href={branchPath(other)}>{other.name} {other.brandName}</Link></th>
-                <td>{formatDistance(km)}</td>
-                <td>{other.address}</td>
-                <td className="muted">{other.specialScreens.length > 0 ? other.specialScreens.join(', ') : '일반관'}</td>
+                <td data-label="거리">{formatDistance(km)}</td>
+                <td data-label="주소">{other.address}</td>
+                <td data-label="특별관" className="muted">{other.specialScreens.length > 0 ? other.specialScreens.join(', ') : '일반관'}</td>
               </tr>
             ))}
           </tbody>
