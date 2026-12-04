@@ -3,7 +3,6 @@ import Link from 'next/link';
 import './globals.css';
 import { SITE, DISCLAIMER } from '@/lib/site';
 import { meta } from '@/lib/data';
-import { guidePath, GUIDES } from '@/lib/paths';
 import NavLinks from './NavLinks';
 import { IconClapper } from './icons';
 
@@ -101,24 +100,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="site-footer">
           <div className="wrap">
-            <ul className="footer-links">
-              <li>
-                <Link href={guidePath(GUIDES.fares)}>관람료 비교</Link>
-              </li>
-              <li>
-                <Link href={guidePath(GUIDES.screens)}>특별관</Link>
-              </li>
-              <li>
-                <Link href={guidePath(GUIDES.parking)}>주차</Link>
-              </li>
-              <li>
-                <Link href={guidePath(GUIDES.discounts)}>할인·우대</Link>
-              </li>
-              <li>
-                <Link href={guidePath(GUIDES.boxoffice)}>영화 순위</Link>
-              </li>
-            </ul>
-
             <ul className="footer-links">
               <li>
                 <Link href="/about/">사이트 소개</Link>

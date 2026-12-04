@@ -99,13 +99,6 @@ export default function DiscountGuidePage() {
         통신사·카드 할인을 쓸 때 걸리는 조건도 함께 적었어요.
       </p>
 
-      <ul className="guide-jump-list" aria-label="다른 안내">
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.fares)}>관람료 비교</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.screens)}>특별관</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.parking)}>주차</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.boxoffice)}>영화 순위</Link></li>
-      </ul>
-
       <section className="section" aria-labelledby="timeslot-compare">
         <h2 id="timeslot-compare">브랜드별 조조·청소년 요금</h2>
         <p className="section-kicker">
@@ -153,7 +146,7 @@ export default function DiscountGuidePage() {
             CGV는 모닝 다음부터 이른 오후까지 &lsquo;브런치&rsquo; 구간을 따로 두는 지점이 많고, 롯데시네마와 메가박스는 조조 다음을 대부분 &lsquo;일반&rsquo;으로 묶어요. 밤 10~11시 이후의 &lsquo;심야&rsquo; 요금은 일부 지점에만 있으니, 갈 지점 요금표에 심야 줄이 있는지 먼저 보세요.
           </p>
 
-          <h3>평일과 주말, 그리고 금요일</h3>
+          <h3>평일·주말 요금과 금요일</h3>
           <p>
             일반관 2D 성인 주말 요금은 평일보다 보통 {won(insight.weekendPremium)} 높아요. 요금표의 &lsquo;주말&rsquo;은 토·일요일과 공휴일이지만, 일부 브랜드나 특별관은 <strong>금요일도 주말 요금</strong>을 받아요. 금요일에 본다면 예매 화면에 찍힌 금액을 확인하세요.
           </p>

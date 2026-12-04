@@ -74,13 +74,6 @@ export default function ParkingGuidePage() {
         주차 안내를 확인한 {confirmedBranches.length}개 지점의 공식 안내를 모았어요. 무료 시간, 초과 요금, 정산 방법, 백화점·쇼핑몰 안 지점에서 주의할 점을 차례로 적었어요.
       </p>
 
-      <ul className="guide-jump-list" aria-label="다른 안내">
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.fares)}>관람료 비교</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.screens)}>특별관</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.discounts)}>할인·우대</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.boxoffice)}>영화 순위</Link></li>
-      </ul>
-
       <section className="section" aria-labelledby="parking-overview">
         <h2 id="parking-overview">브랜드별 주차 조건</h2>
         <p className="section-kicker">
@@ -160,7 +153,7 @@ export default function ParkingGuidePage() {
       </section>
 
       <section className="section" aria-labelledby="parking-tips">
-        <h2 id="parking-tips">가기 전에 알아 둘 것</h2>
+        <h2 id="parking-tips">주차할 때 주의할 점</h2>
         <div className="prose">
           <h3>러닝타임이 긴 영화</h3>
           <p>
@@ -177,7 +170,7 @@ export default function ParkingGuidePage() {
             백화점이나 대형마트 안 지점은 밤 10~11시에 매장이 문을 닫으면 에스컬레이터와 일부 주차 층 출입문이 잠겨요. 심야 회차를 본다면 영화관 직통 엘리베이터 근처처럼 정해진 야간 주차 구역에 세워야 끝나고 차로 갈 수 있어요.
           </p>
 
-          <h3>하루 한 번, 나갔다 들어오면 다시 계산</h3>
+          <h3>하루 1회 할인과 재입차</h3>
           <p>
             관람 주차 할인은 거의 모든 지점에서 <strong>차량 한 대당 하루 한 번</strong>이에요. 무료 시간이 남아 있어도 한 번 나갔다 다시 들어오면 일반 요금이 붙어요. 같은 날 두 편을 이어서 본다면 매표소에 티켓 두 장을 보여 주고 시간을 더 등록할 수 있는지 물어보세요.
           </p>

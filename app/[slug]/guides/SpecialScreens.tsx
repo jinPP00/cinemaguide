@@ -63,13 +63,6 @@ export default function SpecialScreensPage() {
       <h1>전국 특별관 안내</h1>
       <p className="guide-lead">{meta.totalBranches}개 지점 중 {total}곳에 특별관이 있어요. 모두 {stats.length}종류이고, 브랜드마다 이름이 달라도 방식이 같으면 한 묶음으로 모았어요.</p>
 
-      <ul className="guide-jump-list" aria-label="다른 안내">
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.fares)}>관람료 비교</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.parking)}>주차</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.discounts)}>할인·우대</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.boxoffice)}>영화 순위</Link></li>
-      </ul>
-
       {SCREEN_GROUP_ORDER.filter((g) => byGroup.has(g)).map((group) => (
         <section className="section" key={group} aria-labelledby={`group-${group}`}>
           <h2 id={`group-${group}`}>{SCREEN_GROUP_HEADING[group]}</h2>
@@ -120,7 +113,7 @@ export default function SpecialScreensPage() {
       )}
 
       <section className="section" aria-labelledby="selection-guide">
-        <h2 id="selection-guide">어떤 영화를 어느 관에서 볼까</h2>
+        <h2 id="selection-guide">장르별로 맞는 특별관</h2>
         <div className="prose">
           <h3>큰 화면이 중요한 영화 (SF·블록버스터)</h3>
           <p>
@@ -137,7 +130,7 @@ export default function SpecialScreensPage() {
             장면에 맞춰 좌석이 흔들리고 바람·물·향기 효과가 나오는 관은 CGV <strong>4DX</strong>, 롯데시네마 <strong>수퍼 4D·수퍼MX4D</strong>, 메가박스 <strong>MEGA | MX4D</strong>예요. 멀미가 심한 사람, 임산부, 키가 기준보다 작은 어린이는 이용이 제한될 수 있고 뜨거운 음료는 피하는 게 좋아요.
           </p>
 
-          <h3>긴 영화를 편하게 보고 싶을 때</h3>
+          <h3>긴 영화 (리클라이너·컴포트관)</h3>
           <p>
             2시간 30분이 넘는 영화라면 등받이와 발받침을 조절하는 <strong>리클라이너관</strong>, 좌석 간격이 넓은 <strong>COMFORT관</strong>, 좌석 수가 적은 <strong>샤롯데·BOUTIQUE by MEGA</strong>가 편해요.
           </p>

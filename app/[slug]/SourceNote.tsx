@@ -26,17 +26,6 @@ export default function SourceNote({
 
   return (
     <>
-      <section className="section detail-guide-section" aria-labelledby="detail-guides">
-        <h2 id="detail-guides">다른 정보 보기</h2>
-        <ul className="guide-jump-list">
-          <li><Link className="guide-jump-link" href={guidePath(GUIDES.fares)}>관람료 비교</Link></li>
-          <li><Link className="guide-jump-link" href={guidePath(GUIDES.screens)}>특별관</Link></li>
-          <li><Link className="guide-jump-link" href={guidePath(GUIDES.parking)}>주차</Link></li>
-          <li><Link className="guide-jump-link" href={guidePath(GUIDES.discounts)}>할인·우대</Link></li>
-          <li><Link className="guide-jump-link" href={guidePath(GUIDES.boxoffice)}>영화 순위</Link></li>
-        </ul>
-      </section>
-
       <section className="section" aria-labelledby="source">
         <h2 id="source">정보 출처</h2>
         <dl className="source-list">

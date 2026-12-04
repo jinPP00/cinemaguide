@@ -8,7 +8,8 @@ import type { BrandKey } from '@/lib/types';
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 /**
- * 브랜드 메뉴와 핵심 안내 페이지(관람료 비교·특별관·주차·할인·영화순위)를 상단에서 바로 이동할 수 있게 한다.
+ * 상단 메뉴: 브랜드 세 개와 안내 네 개(관람료·특별관·주차·박스오피스).
+ * 할인·우대는 관람료와 같은 주제라 메뉴에서 빼고 관람료 페이지와 홈 카드에서 연결한다.
  */
 export default function NavLinks({
   brands,
@@ -53,7 +54,7 @@ export default function NavLinks({
       })}
       <span className="nav-sep" aria-hidden="true" />
       <Link href={guidePath(GUIDES.fares)} aria-current={isGuide(GUIDES.fares) ? 'page' : undefined}>
-        관람료 비교
+        관람료
       </Link>
       <Link href={guidePath(GUIDES.screens)} aria-current={isGuide(GUIDES.screens) ? 'page' : undefined}>
         특별관
@@ -61,11 +62,8 @@ export default function NavLinks({
       <Link href={guidePath(GUIDES.parking)} aria-current={isGuide(GUIDES.parking) ? 'page' : undefined}>
         주차
       </Link>
-      <Link href={guidePath(GUIDES.discounts)} aria-current={isGuide(GUIDES.discounts) ? 'page' : undefined}>
-        할인·우대
-      </Link>
       <Link href={guidePath(GUIDES.boxoffice)} aria-current={isGuide(GUIDES.boxoffice) ? 'page' : undefined}>
-        영화 순위
+        박스오피스
       </Link>
     </nav>
   );

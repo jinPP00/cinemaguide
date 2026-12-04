@@ -59,13 +59,6 @@ export default function FareComparisonPage() {
       <h1>CGV·롯데시네마·메가박스 관람료 비교</h1>
       <p className="guide-lead">{comparable}개 지점의 공식 요금표에서 일반관 2D 성인 요금을 뽑아 비교했어요. 브랜드끼리는 거의 같고, 차이는 같은 브랜드 안의 지점 사이와 시간대에서 나요.</p>
 
-      <ul className="guide-jump-list" aria-label="다른 영화 정보">
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.screens)}>특별관</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.parking)}>주차</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.discounts)}>할인·우대</Link></li>
-        <li><Link className="guide-jump-link" href={guidePath(GUIDES.boxoffice)}>영화 순위</Link></li>
-      </ul>
-
       <section className="section" aria-labelledby="baseline">
         <h2 id="baseline">3사 일반관 2D 요금</h2>
         <p className="section-kicker">일반 시간대, 성인 기준이에요. 대표 요금은 그 브랜드 지점에서 가장 흔한 금액이에요.</p>
@@ -130,17 +123,12 @@ export default function FareComparisonPage() {
         </div>
         <div className="prose" style={{ marginTop: 16 }}>
           <h3>같은 브랜드인데 지점마다 요금이 다른 이유</h3>
-          <ul>
-            <li>
-              <strong>기본관이 리클라이너·컴포트관인 지점</strong>: 일반 좌석 상영관을 모두 리클라이너나 컴포트관(COMFORT by MEGA)으로 바꾼 지점은 그 관이 기본관이라 시작 요금부터 달라요.
-            </li>
-            <li>
-              <strong>지역과 입점 건물</strong>: 대도시 중심가나 대형 쇼핑몰 안의 지점과 중소도시 지점은 평일 기본 요금이 1,000~4,000원 차이 나기도 해요.
-            </li>
-            <li>
-              <strong>좌석 등급</strong>: 롯데시네마와 메가박스 일부 지점은 같은 일반관 안에서도 일반석·스페셜석·커플석·리클라이너석의 요금을 따로 받아요.
-            </li>
-          </ul>
+          <p>
+            일반 좌석 상영관을 모두 리클라이너나 컴포트관(COMFORT by MEGA)으로 바꾼 지점은 그 관이 기본관이라
+            시작 요금부터 달라요. 대도시 중심가나 대형 쇼핑몰 안의 지점은 중소도시 지점보다 평일 기본 요금이
+            1,000~4,000원 높기도 해요. 롯데시네마와 메가박스 일부 지점은 같은 일반관 안에서도 일반석·스페셜석·
+            커플석·리클라이너석 요금을 따로 받아요.
+          </p>
         </div>
       </section>
 

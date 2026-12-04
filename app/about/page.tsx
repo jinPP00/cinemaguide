@@ -60,65 +60,39 @@ export default function AboutPage() {
         </p>
 
         <h2>볼 수 있는 것</h2>
+        <p>
+          지점 페이지에는 주소와 지도, 상영관·좌석 수, 지하철 출구와 버스 번호, 주차장 위치·무료 시간·초과
+          요금·인증 방법, 상영관·시간대별 요금(성인·청소년·경로·장애인), 근처 다른 영화관이 있어요.
+        </p>
         <ul>
           <li>
-            <strong>지점별 안내</strong>: 주소와 지도, 상영관·좌석 수, 지하철 출구와 버스 번호, 주차장
-            위치·무료 시간·초과 요금·인증 방법, 상영관·시간대별 요금(성인·청소년·경로·장애인), 근처 다른
-            영화관
+            <Link href={guidePath(GUIDES.fares)}>관람료 비교</Link>: 평일·주말·조조 대표 요금과 지역별 차이
           </li>
           <li>
-            <strong>
-              <Link href={guidePath(GUIDES.fares)}>관람료 비교</Link>
-            </strong>
-            : 지점 요금표를 모아 평일·주말·조조 대표 요금과 지역별 차이를 비교
+            <Link href={guidePath(GUIDES.screens)}>특별관</Link>: IMAX·돌비 시네마·4DX·SCREENX·수퍼플렉스·리클라이너가 있는 지점과 추가 요금
           </li>
           <li>
-            <strong>
-              <Link href={guidePath(GUIDES.screens)}>특별관</Link>
-            </strong>
-            : IMAX·돌비 시네마·4DX·SCREENX·수퍼플렉스·리클라이너가 있는 지점과 추가 요금
+            <Link href={guidePath(GUIDES.parking)}>주차</Link>: 인증 방법 네 가지, 백화점·쇼핑몰 영수증 합산
           </li>
           <li>
-            <strong>
-              <Link href={guidePath(GUIDES.parking)}>주차</Link>
-            </strong>
-            : 인증 방법 네 가지, 러닝타임과 무료 시간 계산, 백화점·쇼핑몰 영수증 합산
+            <Link href={guidePath(GUIDES.discounts)}>할인·우대</Link>: 시간대별 요금, 문화가 있는 날, 우대 대상과 증빙
           </li>
           <li>
-            <strong>
-              <Link href={guidePath(GUIDES.discounts)}>할인·우대</Link>
-            </strong>
-            : 시간대별 요금, 문화가 있는 날, 청소년·경로·장애인 우대와 필요한 증빙
-          </li>
-          <li>
-            <strong>
-              <Link href={guidePath(GUIDES.boxoffice)}>영화 순위</Link>
-            </strong>
-            : 영화진흥위원회 통합전산망(KOBIS) 집계 순위와 관객 수, 매출 점유율
+            <Link href={guidePath(GUIDES.boxoffice)}>박스오피스</Link>: 영화진흥위원회(KOBIS) 집계 하루 관객 수 기준 1~10위
           </li>
         </ul>
 
         <h2>자료를 모으고 확인하는 방법</h2>
-        <ul>
-          <li>
-            <strong>공식 출처만 써요</strong>: 각 브랜드 공식 홈페이지의 지점 페이지와 영화진흥위원회
-            오픈 API처럼 확인할 수 있는 출처에서만 가져와요. 공식 사이트에 없는 내용은 짐작해서 채우지
-            않아요.
-          </li>
-          <li>
-            <strong>같은 틀로 다시 정리해요</strong>: 줄글로 된 주차 안내에서 위치, 주차 가능 대수, 무료
-            시간, 정액 요금, 추가 요금 단위(10·15·30분), 인증 절차, 차종 제한을 항목별로 뽑아 표와 목록으로
-            만들어요.
-          </li>
-          <li>
-            <strong>빈 페이지는 검색에 내보내지 않아요</strong>: 관람료·교통·주차 중 하나라도 확인하지
-            못한 지점은 검색엔진 색인에서 빼요(<code>noindex</code>).
-          </li>
-          <li>
-            <strong>근처 영화관은 좌표로 계산해요</strong>: 모든 지점의 위도·경도로 브랜드와 상관없이
-            가까운 영화관을 직선거리 순으로 보여 줘요.
-          </li>
-        </ul>
+        <p>
+          각 브랜드 공식 홈페이지의 지점 페이지와 영화진흥위원회 오픈 API처럼 확인할 수 있는 출처에서만
+          가져와요. 공식 사이트에 없는 내용은 짐작해서 채우지 않아요.
+        </p>
+        <p>
+          줄글로 된 주차 안내는 위치, 주차 가능 대수, 무료 시간, 정액 요금, 추가 요금 단위(10·15·30분), 인증
+          절차, 차종 제한으로 나눠 표와 목록으로 다시 적어요. 관람료·교통·주차 중 하나라도 확인하지 못한
+          지점은 검색엔진 색인에서 빼요(<code>noindex</code>). 근처 영화관은 모든 지점의 위도·경도로 브랜드와
+          상관없이 직선거리 순으로 계산해요.
+        </p>
 
         <h3>갱신 주기</h3>
         <div className="table-scroll">

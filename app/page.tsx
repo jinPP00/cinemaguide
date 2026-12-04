@@ -67,11 +67,11 @@ export default function HomePage() {
 
   // 안내 페이지: 무엇을 볼 수 있는지 두 줄로, 카드마다 다른 연한 바탕색
   const guides = [
-    { href: guidePath(GUIDES.fares), label: '관람료 비교', title: ['브랜드·시간대별', '요금을 비교해요'], tone: 'blue', icon: <IconCoin /> },
-    { href: guidePath(GUIDES.screens), label: '특별관', title: ['IMAX·4DX 있는', `${specialBranches}곳을 모았어요`], tone: 'purple', icon: <IconSparkle /> },
-    { href: guidePath(GUIDES.parking), label: '주차', title: ['무료 시간과', '정산 방법을 알려 드려요'], tone: 'green', icon: <IconCar /> },
-    { href: guidePath(GUIDES.discounts), label: '할인·우대', title: ['조조·심야 요금과', '우대 받는 법'], tone: 'pink', icon: <IconPercent /> },
-    { href: guidePath(GUIDES.boxoffice), label: '영화 순위', title: ['박스오피스 순위를', '볼 수 있어요'], tone: 'orange', icon: <IconChart /> },
+    { href: guidePath(GUIDES.fares), label: '관람료 비교', title: ['브랜드·시간대별', '일반관 요금'], tone: 'blue', icon: <IconCoin /> },
+    { href: guidePath(GUIDES.screens), label: '특별관', title: ['IMAX·4DX·돌비', `있는 지점 ${specialBranches}곳`], tone: 'purple', icon: <IconSparkle /> },
+    { href: guidePath(GUIDES.parking), label: '주차', title: ['무료 시간과', '정산 방법'], tone: 'green', icon: <IconCar /> },
+    { href: guidePath(GUIDES.discounts), label: '할인·우대', title: ['조조·심야 요금,', '청소년·경로 우대'], tone: 'pink', icon: <IconPercent /> },
+    { href: guidePath(GUIDES.boxoffice), label: '박스오피스', title: ['하루 관객 수 기준', '1~10위'], tone: 'orange', icon: <IconChart /> },
   ];
 
   return (
@@ -85,13 +85,10 @@ export default function HomePage() {
         <span className="home-badge" aria-hidden="true">
           <IconClapper />
         </span>
-        <h1>
-          <span className="accent">주차·요금·가는 길까지</span>
-          전국 영화관 지점안내
-        </h1>
+        <h1>전국 영화관 지점안내</h1>
         <p className="guide-lead">
-          CGV·롯데시네마·메가박스 {total}개 지점 정보를 한곳에 모았어요. 상영시간표와 예매는 각 영화관 공식
-          사이트로 연결해 드려요.
+          CGV·롯데시네마·메가박스 {total}개 지점의 주소, 가는 길, 주차, 관람료. 상영시간표와 예매는 각
+          영화관 공식 사이트로 연결해요.
         </p>
         <dl className="stat-tiles">
           {stats.map((s) => (
@@ -110,7 +107,7 @@ export default function HomePage() {
       </div>
 
       <section className="section" aria-labelledby="brands">
-        <h2 id="brands">어느 영화관에 가세요?</h2>
+        <h2 id="brands">브랜드별 지점</h2>
         <div className="card-grid cols-3" style={{ marginTop: 18 }}>
           {meta.brands.map((b) => {
             const list = branchesOfBrand(b.key);
@@ -138,11 +135,7 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="compare">
-        <h2 id="compare" className="home-heading">
-          영화관 가기 전에
-          <br />
-          이것만 보면 돼요
-        </h2>
+        <h2 id="compare">요금·특별관·주차 안내</h2>
         <ul className="feature-cards">
           {guides.map((g) => (
             <li key={g.href}>
@@ -163,7 +156,7 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="brand-diff">
-        <h2 id="brand-diff">세 브랜드, 뭐가 다를까요?</h2>
+        <h2 id="brand-diff">세 브랜드 비교</h2>
         <p className="section-kicker">일반관 2D, 성인 요금 기준이에요.</p>
         <div className="data-table-shell">
           <table className="data-table data-table--brand-compare">
@@ -224,7 +217,7 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="by-region">
-        <h2 id="by-region">지역으로 찾아보세요</h2>
+        <h2 id="by-region">지역별 지점</h2>
         <p className="section-kicker">시도를 고르면 시·군·구별 지점과 지역 요금이 나와요.</p>
         <div className="stack" style={{ marginTop: 16 }}>
           {meta.brands.map((b) => (

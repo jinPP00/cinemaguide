@@ -14,7 +14,7 @@
 /* 1. Design Tokens & Reset */
 :root {
   color-scheme: light;
-  --max: 1080px;
+  --max: 960px;
   --ink: #191f28;
   --ink-soft: #4e5968;
   --ink-faint: #6b7684;
@@ -24,7 +24,9 @@
   --hairline: #eceef1;
   --hairline-strong: #dde1e6;
   --accent: #f2551b;
-  --accent-ink: #d9410a;
+  --accent-ink: #c43c0a;
+  /* 흰 글자를 올리는 버튼·배지 배경. #f2551b는 흰 글자와 대비 3.4:1이라 진하게 쓴다 */
+  --accent-strong: #cf3d08;
   --accent-soft: #fff1ea;
   --peach: #fdf4ed;
   --radius: 20px;
@@ -44,12 +46,6 @@ body {
   margin: 0;
   color: var(--ink);
   background-color: var(--surface);
-  background-image: radial-gradient(
-    1100px 440px at 50% -120px,
-    rgba(242, 85, 27, 0.06),
-    transparent 70%
-  );
-  background-repeat: no-repeat;
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Malgun Gothic',
     sans-serif;
   font-size: 16px;
@@ -85,20 +81,20 @@ h4 {
 
 h1 {
   font-size: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.32;
 }
 
 h2 {
   font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
 h3 {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -167,7 +163,7 @@ li {
 .guide-copy a,
 .guide-inline-link {
   color: var(--accent-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .guide-copy a:hover,
@@ -220,7 +216,7 @@ li {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.1rem;
   letter-spacing: -0.04em;
   color: var(--accent-ink);
@@ -238,9 +234,8 @@ li {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(145deg, #ff6a33 0%, #e0440c 100%);
+  background: var(--accent-strong);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 8px rgba(224, 68, 12, 0.22);
 }
 
 .logo-mark svg {
@@ -398,7 +393,7 @@ a.card:hover {
 
 .card .card-title {
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -432,11 +427,7 @@ a.brand-card:hover {
   justify-content: center;
   height: 128px;
   border-radius: var(--radius);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--brand-fg, var(--accent)) 4%, #ffffff) 0%,
-    #ffffff 100%
-  );
+  background: var(--canvas);
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow);
   transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
@@ -445,12 +436,11 @@ a.brand-card:hover {
 a.brand-card:hover .brand-card-tile {
   border-color: color-mix(in srgb, var(--brand-fg, var(--accent)) 30%, var(--hairline));
   box-shadow: 0 12px 28px -4px rgba(25, 31, 40, 0.1);
-  transform: translateY(-3px);
 }
 
 .brand-card-mark {
   font-size: 1.7rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.05em;
   color: var(--brand-fg, var(--ink));
 }
@@ -461,11 +451,10 @@ a.brand-card:hover .brand-card-tile {
   left: 10px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #ff6933 0%, #e0440c 100%);
-  box-shadow: 0 2px 6px rgba(224, 68, 12, 0.2);
+  background: var(--accent-strong);
 }
 
 .brand-card-name {
@@ -476,7 +465,7 @@ a.brand-card:hover .brand-card-tile {
 
 .brand-card-figure {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -493,8 +482,8 @@ a.brand-card:hover .brand-card-tile {
 }
 
 .badge {
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   line-height: 1.6;
   padding: 3px 10px;
   border-radius: 999px;
@@ -536,7 +525,6 @@ a.brand-card:hover .brand-card-tile {
   background: var(--accent-soft);
   color: var(--accent-ink);
   box-shadow: inset 0 0 0 1px rgba(242, 85, 27, 0.26);
-  transform: translateY(-1px);
   text-decoration: none;
 }
 
@@ -556,7 +544,7 @@ a.brand-card:hover .brand-card-tile {
 
 .chip-count {
   margin-left: 4px;
-  font-size: 0.85em;
+  font-size: 0.9em;
   color: var(--accent-ink);
 }
 
@@ -564,7 +552,7 @@ a.brand-card:hover .brand-card-tile {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.92rem;
   color: var(--brand-fg, var(--accent));
   transition: gap 0.15s ease;
@@ -584,7 +572,7 @@ a.brand-card:hover .brand-card-tile {
   gap: 14px;
   justify-content: space-between;
   border: 1px solid rgba(242, 85, 27, 0.14);
-  background: linear-gradient(180deg, #ffffff 0%, var(--peach) 100%);
+  background: var(--peach);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -611,11 +599,10 @@ a.brand-card:hover .brand-card-tile {
   gap: 6px;
   flex-shrink: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ff6832 0%, #e5470b 100%);
+  background: var(--accent-strong);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(229, 71, 11, 0.22);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
@@ -631,9 +618,7 @@ a.brand-card:hover .brand-card-tile {
 
 .cta-button:hover,
 .map-button:hover {
-  background: linear-gradient(180deg, #f55a23 0%, #d13c05 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px rgba(209, 60, 5, 0.3);
-  transform: translateY(-1px);
+  background: #b83607;
   text-decoration: none;
 }
 
@@ -650,9 +635,8 @@ a.brand-card:hover .brand-card-tile {
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: linear-gradient(145deg, #ff6b35 0%, #e0440c 100%);
+  background: var(--accent-strong);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px -4px rgba(224, 68, 12, 0.28);
 }
 
 .home-badge svg {
@@ -695,7 +679,7 @@ a.brand-card:hover .brand-card-tile {
   gap: 14px;
   padding: 18px 20px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, #ffffff 0%, var(--peach) 100%);
+  background: var(--peach);
   border: 1px solid rgba(242, 85, 27, 0.13);
   box-shadow: var(--shadow);
 }
@@ -708,9 +692,8 @@ a.brand-card:hover .brand-card-tile {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #ff6b35 0%, #e0440c 100%);
+  background: var(--accent-strong);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 10px rgba(224, 68, 12, 0.2);
 }
 
 .stat-icon svg {
@@ -726,7 +709,7 @@ a.brand-card:hover .brand-card-tile {
 .stat-tile dd {
   margin: 0;
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -827,8 +810,7 @@ a.brand-card:hover .brand-card-tile {
 .quick-tag-btn.is-active {
   color: var(--accent-ink);
   background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px rgba(242, 85, 27, 0.28), 0 3px 8px rgba(242, 85, 27, 0.1);
-  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(242, 85, 27, 0.28);
 }
 
 .quick-search-results {
@@ -882,7 +864,7 @@ a.brand-card:hover .brand-card-tile {
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   background: var(--dot, var(--ink-faint));
 }
@@ -901,7 +883,7 @@ a.brand-card:hover .brand-card-tile {
 
 .quick-search-name {
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -919,7 +901,7 @@ a.brand-card:hover .brand-card-tile {
 
 .quick-search-screens {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-ink);
 }
 
@@ -946,7 +928,7 @@ a.brand-card:hover .brand-card-tile {
   padding: 0;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(176px, 1fr);
+  grid-auto-columns: minmax(164px, 1fr);
   gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -969,31 +951,26 @@ a.brand-card:hover .brand-card-tile {
   height: 100%;
   padding: 24px 18px 26px;
   border-radius: var(--radius);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--tint, #eef3ff) 55%, #ffffff) 0%,
-    var(--tint, #eef3ff) 100%
-  );
+  background: var(--tint, #eef3ff);
   box-shadow: inset 0 0 0 1px rgba(25, 31, 40, 0.05), 0 4px 14px rgba(25, 31, 40, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-3px);
   box-shadow: inset 0 0 0 1px rgba(25, 31, 40, 0.08), 0 10px 24px rgba(25, 31, 40, 0.07);
   text-decoration: none;
 }
 
 .feature-label {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-faint);
 }
 
 .feature-title {
   margin-top: 6px;
   font-size: 1.12rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -1053,7 +1030,7 @@ a.brand-card:hover .brand-card-tile {
 .hub-stats strong {
   color: var(--accent-ink);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hub-stats span {
@@ -1090,7 +1067,7 @@ a.brand-card:hover .brand-card-tile {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.05rem;
   margin-bottom: 14px;
   color: var(--ink);
@@ -1138,7 +1115,7 @@ a.brand-card:hover .brand-card-tile {
   gap: 8px;
   margin-bottom: 8px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .city-group-head .count {
@@ -1260,7 +1237,7 @@ a.brand-card:hover .brand-card-tile {
 }
 
 .ticket-stub dt {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--ink-faint);
 }
 
@@ -1274,7 +1251,7 @@ a.brand-card:hover .brand-card-tile {
 
 .ticket-stub .ticket-fare {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
@@ -1300,25 +1277,22 @@ a.brand-card:hover .brand-card-tile {
   gap: 10px;
   padding: 15px 30px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ff6832 0%, #e5470b 100%);
+  background: var(--accent-strong);
   color: #fff;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -4px rgba(229, 71, 11, 0.34);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .schedule-button:hover {
-  background: linear-gradient(180deg, #f55a23 0%, #d13c05 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 28px -4px rgba(209, 60, 5, 0.4);
-  transform: translateY(-1px);
+  background: #b83607;
   text-decoration: none;
 }
 
 .schedule-caption {
   margin: 10px 0 0;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--ink-faint);
   text-align: center;
 }
@@ -1345,7 +1319,7 @@ a.brand-card:hover .brand-card-tile {
 
 .price-card-title {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   padding-bottom: 10px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--hairline);
@@ -1370,7 +1344,7 @@ a.brand-card:hover .brand-card-tile {
 .price-mini thead th {
   color: var(--ink-faint);
   font-weight: 600;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
 }
 
 .price-mini tbody th {
@@ -1391,7 +1365,7 @@ a.brand-card:hover .brand-card-tile {
 
 .price-youth {
   color: var(--ink-faint);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
 }
 
 .price-concession {
@@ -1428,7 +1402,7 @@ a.brand-card:hover .brand-card-tile {
   align-items: center;
   gap: 10px;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -1489,7 +1463,7 @@ a.brand-card:hover .brand-card-tile {
 
 .tb-text strong,
 .tb-note strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tb-note {
@@ -1503,7 +1477,7 @@ a.brand-card:hover .brand-card-tile {
 .tb-label {
   display: block;
   font-size: 0.94rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.55;
 }
@@ -1521,7 +1495,7 @@ a.brand-card:hover .brand-card-tile {
   border-radius: 999px;
   background: var(--tile);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -1556,7 +1530,7 @@ a.brand-card:hover .brand-card-tile {
 .parking-groups dt {
   color: var(--ink-soft);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.65;
 }
 
@@ -1603,7 +1577,7 @@ a.brand-card:hover .brand-card-tile {
 .screen-card-extra {
   flex: 0 0 auto;
   font-size: 0.83rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #a2402c;
 }
 
@@ -1667,7 +1641,7 @@ a.brand-card:hover .brand-card-tile {
 .detail-guide-section .chip {
   border-radius: var(--radius-sm);
   padding: 9px 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .guide-jump-list {
@@ -1689,8 +1663,8 @@ a.brand-card:hover .brand-card-tile {
   background: var(--canvas);
   color: var(--ink);
   font-size: 0.88rem;
-  font-weight: 800;
-  transition: all 0.15s ease;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .guide-jump-link::after {
@@ -1703,7 +1677,6 @@ a.brand-card:hover .brand-card-tile {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
-  transform: translateY(-1px);
   text-decoration: none;
 }
 
@@ -1731,8 +1704,8 @@ a.brand-card:hover .brand-card-tile {
 .source-list dt {
   margin-bottom: 2px;
   color: var(--ink-faint);
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -1759,7 +1732,7 @@ a.brand-card:hover .brand-card-tile {
   background: #fff7ed;
   color: #9a5215;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .source-foot {
@@ -1797,7 +1770,7 @@ a.brand-card:hover .brand-card-tile {
   border-radius: 50%;
   color: var(--ink-soft);
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .source-link-row {
@@ -1814,10 +1787,10 @@ a.brand-card:hover .brand-card-tile {
   padding: 6px 14px;
   border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--hairline));
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+  background: var(--accent-soft);
   color: var(--accent-ink);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 1px 3px rgba(25, 31, 40, 0.04);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease,
@@ -1828,8 +1801,6 @@ a.brand-card:hover .brand-card-tile {
   text-decoration: none;
   border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline));
   background: var(--accent-soft);
-  box-shadow: 0 4px 10px rgba(242, 85, 27, 0.12);
-  transform: translateY(-1px);
 }
 
 /* 7. Tables (Fare & Data Tables) */
@@ -1873,7 +1844,7 @@ a.brand-card:hover .brand-card-tile {
 
 .fare-table tbody th {
   text-align: left;
-  font-weight: 700;
+  font-weight: 600;
   white-space: normal;
 }
 
@@ -1884,7 +1855,7 @@ a.brand-card:hover .brand-card-tile {
 .fare-note {
   color: var(--ink-faint);
   font-weight: 400;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
 }
 
 .fare-table td .fare-note {
@@ -1904,7 +1875,7 @@ a.brand-card:hover .brand-card-tile {
   background: #f9fafb;
   color: var(--ink-soft);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .table-scroll > .fare-table tbody tr:hover > * {
@@ -1943,14 +1914,14 @@ a.brand-card:hover .brand-card-tile {
   background: #f9fafb;
   color: var(--ink-soft);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .data-table tbody th {
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .data-table tbody tr:last-child > * {
@@ -1978,7 +1949,7 @@ a.brand-card:hover .brand-card-tile {
   display: block;
   margin-top: 2px;
   color: var(--ink-faint);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -2077,75 +2048,113 @@ a.brand-card:hover .brand-card-tile {
 
 .bo-item {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 28px 40px minmax(0, 1fr) auto 16px;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   background: var(--canvas);
   border: none;
   font: inherit;
   color: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .bo-item:hover {
-  background: var(--surface);
+  background: #fbfaf8;
 }
 
+/* 순위는 동그라미 배지 대신 숫자 그대로. 1위만 주황 */
 .bo-rank {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--brand-fg, var(--accent));
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink-soft);
 }
 
 .bo-rank--top {
-  width: 32px;
-  height: 32px;
-  font-size: 1rem;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-fg, var(--accent)) 25%, transparent);
+  color: var(--accent-ink);
 }
 
 .bo-poster {
-  flex-shrink: 0;
-  width: 34px;
-  height: 48px;
-  border-radius: 4px;
+  width: 40px;
+  height: 56px;
+  border-radius: 6px;
   object-fit: cover;
-  background: var(--surface);
+  background: var(--tile);
 }
 
 .bo-poster-empty {
+  display: block;
   border: 1px solid var(--hairline);
 }
 
-.bo-name {
-  flex: 1;
+.bo-main {
+  display: grid;
+  gap: 2px;
   min-width: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
+}
+
+.bo-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bo-audience {
-  flex-shrink: 0;
-  font-size: 0.77rem;
+.bo-meta {
+  font-size: 0.84rem;
   color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 그날 관객 수를 1위 대비로 보여 주는 얇은 막대 */
+.bo-bar {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--tile);
+  overflow: hidden;
+}
+
+.bo-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #c9ced6;
+}
+
+.bo-item-wrap:first-child .bo-bar > span {
+  background: var(--accent);
+}
+
+.bo-today {
+  text-align: right;
   white-space: nowrap;
 }
 
+.bo-today .num {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bo-today-label {
+  margin-left: 2px;
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+}
+
 .bo-chevron {
-  flex-shrink: 0;
   color: var(--ink-faint);
   transition: transform 0.15s ease;
 }
@@ -2156,7 +2165,7 @@ a.brand-card:hover .brand-card-tile {
 
 .bo-detail {
   margin: 0;
-  padding: 10px 16px 16px 54px;
+  padding: 12px 16px 16px 56px;
   background: var(--surface);
   display: flex;
   gap: 14px;
@@ -2207,7 +2216,7 @@ a.brand-card:hover .brand-card-tile {
 
 .bo-credit {
   margin: 10px 0 0;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   color: var(--ink-faint);
 }
 
@@ -2299,7 +2308,7 @@ a.brand-card:hover .brand-card-tile {
 .section .prose h3 {
   margin: 0;
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -2365,7 +2374,7 @@ a.brand-card:hover .brand-card-tile {
   gap: 8px;
   color: var(--ink);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -2376,7 +2385,7 @@ a.brand-card:hover .brand-card-tile {
 
 .faq-item dd {
   margin: 8px 0 0;
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--ink-soft);
 }
@@ -2428,14 +2437,12 @@ a.brand-card:hover .brand-card-tile {
     padding-top: 12px;
   }
 
+  /* 메뉴 7개를 옆으로 밀어 보게 하지 않고 두 줄로: 위는 브랜드, 아래는 안내 */
   .nav {
-    margin: 0 -18px;
-    padding: 4px 14px 10px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
-    mask-image: linear-gradient(to right, #000 88%, transparent);
+    margin: 0 -6px;
+    padding: 2px 0 8px;
+    flex-wrap: wrap;
+    row-gap: 0;
   }
 
   .nav::-webkit-scrollbar {
@@ -2448,7 +2455,10 @@ a.brand-card:hover .brand-card-tile {
   }
 
   .nav-sep {
-    display: none;
+    flex-basis: 100%;
+    width: 0;
+    height: 0;
+    margin: 0;
   }
 
   .ticket {
@@ -2613,8 +2623,7 @@ a.brand-card:hover .brand-card-tile {
   }
 
   .price-youth,
-  .tb-route,
-  .bo-audience {
+  .tb-route {
     font-size: 0.86rem;
   }
 
@@ -2763,12 +2772,62 @@ a.brand-card:hover .brand-card-tile {
   overflow-wrap: anywhere;
 }
 
+/* 10-1. PC 줄글 크기
+ * 콘텐츠 폭(--max 960px)에 17px을 맞추면 한 줄이 50자 안팎이 된다. 예전 1080px·16px에서는
+ * 65~80자라 줄 끝에서 다음 줄 첫머리를 찾기 어려웠다. 페이지 안의 모든 블록이 같은 폭을
+ * 쓰므로 문단 폭이 중간에 바뀌지는 않는다. */
+@media (min-width: 641px) {
+  .section .prose p,
+  .section .prose li,
+  .page > .prose p,
+  .page > .prose li,
+  .guide-copy {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .guide-lead,
+  .lead {
+    font-size: 1.0625rem;
+  }
+}
+
 /* 11. 모바일 가독성 (폭 640px 이하)
  * - 표는 가로 스크롤 대신 화면 폭에 맞춘다(고정 min-width 해제).
  * - 글이 긴 표(data-table--stack)는 한 줄을 카드 하나로 쌓고, 칸마다 열 제목을
  *   data-label로 붙여 보여 준다.
  * - 본문은 16px, 보조 글자는 대비를 높인 회색으로. */
 @media (max-width: 640px) {
+  /* 박스오피스 줄: 좁은 화면에서는 화살표를 빼고 포스터를 줄인다 */
+  .bo-item {
+    grid-template-columns: 22px 34px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .bo-poster {
+    width: 34px;
+    height: 48px;
+  }
+
+  .bo-chevron {
+    display: none;
+  }
+
+  .bo-name {
+    white-space: normal;
+    overflow: visible;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: keep-all;
+  }
+
+  .bo-detail {
+    padding-left: 14px;
+  }
+
   .guide-lead,
   .guide-copy,
   .lead,
@@ -2794,7 +2853,7 @@ a.brand-card:hover .brand-card-tile {
   }
 
   .brand-card .brand-card-badge {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
   }
 
   /* 화면 폭에 맞추는 표 */
@@ -2955,4 +3014,11 @@ a.brand-card:hover .brand-card-tile {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* 박스오피스 페이지 제목 아래 기준 한 줄 */
+.bo-page-meta {
+  margin: 8px 0 0;
+  font-size: 0.94rem;
+  color: var(--ink-faint);
 }

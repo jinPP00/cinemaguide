@@ -279,20 +279,6 @@ function BrandHub({ brandKey }: { brandKey: Parameters<typeof brandMeta>[0] }) {
             </Fragment>
           ))}
         </div>
-        <ul className="guide-jump-list">
-          <li>
-            <Link className="guide-jump-link" href={guidePath(GUIDES.fares)}>3사 관람료 비교</Link>
-          </li>
-          <li>
-            <Link className="guide-jump-link" href={guidePath(GUIDES.screens)}>특별관</Link>
-          </li>
-          <li>
-            <Link className="guide-jump-link" href={guidePath(GUIDES.parking)}>주차</Link>
-          </li>
-          <li>
-            <Link className="guide-jump-link" href={guidePath(GUIDES.discounts)}>할인·우대</Link>
-          </li>
-        </ul>
       </section>
 
       <section className="section" aria-labelledby="other-brands">
@@ -679,7 +665,7 @@ function BranchVisitChecklist({ branch: b, brandName }: { branch: Branch; brandN
 
   return (
     <section className="section" aria-labelledby="visit-checklist">
-      <h2 id="visit-checklist">{full} 갈 때 확인할 것</h2>
+      <h2 id="visit-checklist">{full} 요금·주차 요약</h2>
       {/* 긴 설명 세 개를 3열 카드에 넣으면 한 줄에 20자 남짓만 들어가 문단이 계속 끊긴다.
           가이드 페이지와 같은 한 장짜리 본문 카드로 위아래로 이어 읽게 한다. */}
       <div className="prose">

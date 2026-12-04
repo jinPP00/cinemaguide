@@ -75,7 +75,7 @@ ${brandLines.join('\n')}
 - [특별관](${url(guidePath(GUIDES.screens))}): 상영 방식별 특별관 목록, 있는 지점, 기본관 대비 추가 요금
 - [주차](${url(guidePath(GUIDES.parking))}): 브랜드별 무료 주차 조건, 인증 방법 네 가지, 백화점·쇼핑몰 영수증 합산
 - [할인·우대](${url(guidePath(GUIDES.discounts))}): 조조·심야 요금, 청소년·경로·장애인 우대 대상과 증빙, 문화가 있는 날
-- [영화 순위](${url(guidePath(GUIDES.boxoffice))}): 영화진흥위원회(KOBIS) 집계 박스오피스, 매주 월요일 갱신
+- [박스오피스](${url(guidePath(GUIDES.boxoffice))}): 영화진흥위원회(KOBIS) 집계 박스오피스, 매주 월요일 갱신
 
 ## 지점 목록
 

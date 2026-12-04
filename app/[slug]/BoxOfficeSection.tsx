@@ -37,70 +37,102 @@ export default function BoxOfficeSection({ data }: { data: BoxOffice | null }) {
   const [openCd, setOpenCd] = useState<string | null>(null);
 
   if (!data || data.movies.length === 0) return null;
+  const topToday = Math.max(...data.movies.map((m) => m.audienceToday), 1);
 
   return (
     <section className="section" aria-labelledby="boxoffice">
-      <h2 id="boxoffice">박스오피스 순위</h2>
-      <p className="section-kicker">영화를 누르면 감독, 출연, 러닝타임이 나와요.</p>
+      <h2 id="boxoffice">{formatTargetDate(data.targetDate)} 1~{data.movies.length}위</h2>
       <ol className="boxoffice-list">
         {data.movies.map((m) => {
-            const isOpen = openCd === m.movieCd;
-            return (
-              <li className="bo-item-wrap" key={m.movieCd}>
-                <button
-                  type="button"
-                  className="bo-item"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenCd(isOpen ? null : m.movieCd)}
-                >
-                  <span className={`bo-rank${m.rank === 1 ? ' bo-rank--top' : ''}`}>{m.rank}</span>
-                  {m.posterUrl ? (
-                    // 영화 포스터는 장식이 아니라 내용을 담은 이미지다. alt를 비우면
-                    // 스크린리더·이미지 검색 양쪽에서 무엇인지 알 수 없다.
-                    // width/height를 박아둬야 이미지 로드 전후로 줄이 밀리지 않는다(CLS).
-                    <img
-                      className="bo-poster"
-                      src={toHttps(m.posterUrl)}
-                      alt={`${m.name} 포스터`}
-                      width={34}
-                      height={48}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <span className="bo-poster bo-poster-empty" aria-hidden="true" />
-                  )}
+          const isOpen = openCd === m.movieCd;
+          const days = daysSinceOpen(m.openDate, data.targetDate);
+          return (
+            <li className="bo-item-wrap" key={m.movieCd}>
+              <button
+                type="button"
+                className="bo-item"
+                aria-expanded={isOpen}
+                onClick={() => setOpenCd(isOpen ? null : m.movieCd)}
+              >
+                <span className={`bo-rank${m.rank === 1 ? ' bo-rank--top' : ''}`}>{m.rank}</span>
+                {m.posterUrl ? (
+                  // 영화 포스터는 장식이 아니라 내용을 담은 이미지다. alt를 비우면
+                  // 스크린리더·이미지 검색 양쪽에서 무엇인지 알 수 없다.
+                  // width/height를 박아둬야 이미지 로드 전후로 줄이 밀리지 않는다(CLS).
+                  <img
+                    className="bo-poster"
+                    src={toHttps(m.posterUrl)}
+                    alt={`${m.name} 포스터`}
+                    width={40}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span className="bo-poster bo-poster-empty" aria-hidden="true" />
+                )}
+                <span className="bo-main">
                   <span className="bo-name">{m.name}</span>
-                  <span className="bo-audience">
-                    {m.audienceToday > 0 && <>집계일 {m.audienceToday.toLocaleString()}명 · </>}
-                    누적 {m.audienceTotal.toLocaleString()}명
+                  <span className="bo-meta">
+                    {days != null && <>개봉 {days}일째 · </>}누적 {formatAudience(m.audienceTotal)}
                   </span>
-                  <svg
-                    className={`bo-chevron${isOpen ? ' is-open' : ''}`}
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.3"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
-                {/* 상세는 조건부 렌더링이 아니라 hidden 속성으로 접는다. 조건부로
-                    두면 감독·개봉일·관객 수가 정적 HTML에 아예 없어서 검색엔진과
-                    자바스크립트를 안 돌리는 수집기에는 이름과 순위만 보였다. */}
-                <div hidden={!isOpen}>
-                  <MovieDetail movie={m} />
-                </div>
-              </li>
-            );
+                  {/* 그날 관객 수를 1위와 견준 막대. 1위만 주황, 나머지는 회색 */}
+                  <span className="bo-bar" aria-hidden="true">
+                    <span style={{ width: `${Math.max(2, (m.audienceToday / topToday) * 100)}%` }} />
+                  </span>
+                </span>
+                <span className="bo-today">
+                  <span className="num">{m.audienceToday.toLocaleString()}</span>
+                  <span className="bo-today-label">명</span>
+                </span>
+                <svg
+                  className={`bo-chevron${isOpen ? ' is-open' : ''}`}
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              {/* 상세는 조건부 렌더링이 아니라 hidden 속성으로 접는다. 조건부로
+                  두면 감독·개봉일·관객 수가 정적 HTML에 아예 없어서 검색엔진과
+                  자바스크립트를 안 돌리는 수집기에는 이름과 순위만 보였다. */}
+              <div hidden={!isOpen}>
+                <MovieDetail movie={m} />
+              </div>
+            </li>
+          );
         })}
       </ol>
-      <p className="bo-credit">영화 정보 제공: 영화진흥위원회(KOBIS)·한국영상자료원(KMDb)</p>
+      <p className="bo-credit">
+        오른쪽 숫자는 그날 관객 수예요. 순위·관객 수는 영화진흥위원회(KOBIS), 감독·출연·포스터는
+        한국영상자료원(KMDb) 자료예요.
+      </p>
     </section>
   );
+}
+
+function formatTargetDate(yyyymmdd: string): string {
+  return `${Number(yyyymmdd.slice(4, 6))}월 ${Number(yyyymmdd.slice(6, 8))}일`;
+}
+
+/** 집계일 기준 개봉 며칠째인지. 개봉일이 없거나 집계일보다 뒤면 null */
+function daysSinceOpen(openIso: string, targetYmd: string): number | null {
+  const open = Date.parse(openIso);
+  const target = Date.parse(`${targetYmd.slice(0, 4)}-${targetYmd.slice(4, 6)}-${targetYmd.slice(6, 8)}`);
+  if (Number.isNaN(open) || Number.isNaN(target) || target < open) return null;
+  return Math.round((target - open) / 86_400_000) + 1;
+}
+
+/** 누적 관객은 만 명 단위로 읽는다: 802,931 → 80.3만 명, 3,169,487 → 317만 명 */
+function formatAudience(n: number): string {
+  if (n < 10_000) return `${n.toLocaleString()}명`;
+  const man = n / 10_000;
+  return `${man >= 100 ? Math.round(man).toLocaleString() : man.toFixed(1)}만 명`;
 }
 
 function formatOpenDate(iso: string): string | null {
@@ -116,7 +148,8 @@ function MovieDetail({ movie: m }: { movie: BoxOfficeMovie }) {
   // 어긋나는지는 개봉일을 같이 봐야 읽힌다.
   const opened = formatOpenDate(m.openDate);
   if (opened) rows.push({ label: '개봉일', value: opened });
-  if (m.salesShare > 0) rows.push({ label: '집계일 매출 점유율', value: `${m.salesShare}%` });
+  rows.push({ label: '누적 관객', value: `${m.audienceTotal.toLocaleString()}명` });
+  if (m.salesShare > 0) rows.push({ label: '매출 점유율', value: `${m.salesShare}%` });
   if (m.directors?.length) rows.push({ label: '감독', value: m.directors.join(', ') });
   if (m.actors?.length) rows.push({ label: '출연', value: m.actors.join(', ') });
   if (m.genres?.length) rows.push({ label: '장르', value: m.genres.join(', ') });
