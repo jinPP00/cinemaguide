@@ -1,15 +1,43 @@
 {
-  "targetDate": "20261129",
-  "fetchedAt": "2026-11-30T06:38:57.678Z",
+  "targetDate": "20261206",
+  "fetchedAt": "2026-12-07T06:39:32.666Z",
   "movies": [
     {
       "rank": 1,
+      "movieCd": "20268441",
+      "name": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
+      "openDate": "2026-12-03",
+      "audienceToday": 61144,
+      "audienceTotal": 179960,
+      "salesShare": 22.1,
+      "directors": [
+        "와타나베 마사키"
+      ],
+      "actors": [
+        "박영남",
+        "소연",
+        "김환진",
+        "여민정",
+        "김기흥"
+      ],
+      "genres": [
+        "애니메이션"
+      ],
+      "watchGrade": "전체관람가",
+      "runtime": 100,
+      "nations": [
+        "일본"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/64/tn_DPF034290.jpg"
+    },
+    {
+      "rank": 2,
       "movieCd": "20247221",
       "name": "폭설",
       "openDate": "2026-11-18",
-      "audienceToday": 85781,
-      "audienceTotal": 802931,
-      "salesShare": 29.8,
+      "audienceToday": 58316,
+      "audienceTotal": 1085572,
+      "salesShare": 21.7,
       "directors": [
         "박선우",
         "홍의정"
@@ -33,13 +61,13 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/62/tn_DPK026664.jpg"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "movieCd": "20264608",
       "name": "헥스: 마녀왕국",
       "openDate": "2026-11-25",
-      "audienceToday": 54095,
-      "audienceTotal": 162559,
-      "salesShare": 18.3,
+      "audienceToday": 29356,
+      "audienceTotal": 270557,
+      "salesShare": 10.4,
       "directors": [
         "폰 비라선손",
         "제이슨 핸드",
@@ -60,13 +88,13 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/60/tn_DPF034101.jpg"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "movieCd": "20261807",
       "name": "극장판 치이카와: 인어 섬의 비밀",
       "openDate": "2026-09-30",
-      "audienceToday": 26880,
-      "audienceTotal": 3169487,
-      "salesShare": 9.3,
+      "audienceToday": 19069,
+      "audienceTotal": 3227729,
+      "salesShare": 7,
       "directors": [
         "오이카와 케이"
       ],
@@ -88,13 +116,41 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/55/tn_DPF033835.jpg"
     },
     {
-      "rank": 4,
+      "rank": 5,
+      "movieCd": "20267848",
+      "name": "아기상어 크리스마스 스페셜: 산타 선발 대회",
+      "openDate": "2026-12-05",
+      "audienceToday": 16730,
+      "audienceTotal": 34529,
+      "salesShare": 5.4,
+      "directors": [
+        "변희선"
+      ],
+      "actors": [
+        "강은애",
+        "정재헌",
+        "전태열",
+        "이장원",
+        "조경이"
+      ],
+      "genres": [
+        "애니메이션"
+      ],
+      "watchGrade": "전체관람가",
+      "runtime": 50,
+      "nations": [
+        "한국"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/66/tn_DPK026783.jpg"
+    },
+    {
+      "rank": 6,
       "movieCd": "20244970",
       "name": "슬픈 열대",
       "openDate": "2026-11-25",
-      "audienceToday": 25487,
-      "audienceTotal": 133550,
-      "salesShare": 8.6,
+      "audienceToday": 7973,
+      "audienceTotal": 195051,
+      "salesShare": 2.9,
       "directors": [
         "박훈정"
       ],
@@ -116,13 +172,38 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/65/tn_DPK026751.jpg"
     },
     {
-      "rank": 5,
+      "rank": 7,
+      "movieCd": "20268264",
+      "name": "임영웅ㅣ아임 히어로 더 스타디움 2",
+      "openDate": "2026-11-18",
+      "audienceToday": 6214,
+      "audienceTotal": 118923,
+      "salesShare": 5.4,
+      "directors": [
+        "송두선",
+        "오윤동"
+      ],
+      "actors": [
+        "임영웅"
+      ],
+      "genres": [
+        "공연"
+      ],
+      "watchGrade": "전체관람가",
+      "runtime": 144,
+      "nations": [
+        "한국"
+      ],
+      "posterUrl": null
+    },
+    {
+      "rank": 8,
       "movieCd": "20267121",
       "name": "헝거게임 50번째 추첨의 날",
       "openDate": "2026-11-18",
-      "audienceToday": 11598,
-      "audienceTotal": 153644,
-      "salesShare": 4.3,
+      "audienceToday": 5256,
+      "audienceTotal": 184624,
+      "salesShare": 2.1,
       "directors": [
         "프란시스 로렌스"
       ],
@@ -146,143 +227,58 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/60/tn_DPF034094.jpg"
     },
     {
-      "rank": 6,
-      "movieCd": "20264957",
-      "name": "폴2: 데드포인트",
-      "openDate": "2026-11-11",
-      "audienceToday": 6742,
-      "audienceTotal": 276693,
-      "salesShare": 2.4,
+      "rank": 9,
+      "movieCd": "20269088",
+      "name": "듄: 파트 2 특별판",
+      "openDate": "2026-12-02",
+      "audienceToday": 5070,
+      "audienceTotal": 26171,
+      "salesShare": 3.4,
       "directors": [
-        "마이클 스피어리그",
-        "피터 스피어이그"
+        "드니 빌뇌브"
       ],
       "actors": [
-        "버지니아 가드너",
-        "그레이스 캐롤라인 커리",
-        "해리엇 슬레이터",
-        "아르세마 토마스",
-        "톰 브리트니"
+        "티모시 샬라메",
+        "젠데이아 콜먼",
+        "레베카 퍼거슨",
+        "조슈 브롤린",
+        "오스틴 버틀러"
       ],
       "genres": [
-        "스릴러",
         "액션"
       ],
-      "watchGrade": "15세이상관람가",
-      "runtime": 98,
+      "watchGrade": "12세이상관람가",
+      "runtime": 175,
       "nations": [
         "미국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/62/tn_DPF034209.jpg"
-    },
-    {
-      "rank": 7,
-      "movieCd": "20268264",
-      "name": "임영웅ㅣ아임 히어로 더 스타디움 2",
-      "openDate": "2026-11-18",
-      "audienceToday": 6022,
-      "audienceTotal": 93331,
-      "salesShare": 5.6,
-      "directors": [
-        "송두선",
-        "오윤동"
-      ],
-      "actors": [
-        "임영웅"
-      ],
-      "genres": [
-        "공연"
-      ],
-      "watchGrade": "전체관람가",
-      "runtime": 144,
-      "nations": [
-        "한국"
       ],
       "posterUrl": null
     },
     {
-      "rank": 8,
-      "movieCd": "20050082",
-      "name": "이터널 선샤인",
-      "openDate": "2005-11-10",
-      "audienceToday": 5126,
-      "audienceTotal": 614784,
-      "salesShare": 2.2,
+      "rank": 10,
+      "movieCd": "20267586",
+      "name": "뉘른베르크",
+      "openDate": "2026-12-02",
+      "audienceToday": 3270,
+      "audienceTotal": 14036,
+      "salesShare": 1,
       "directors": [
-        "미셸 공드리"
+        "제임스 밴더빌트"
       ],
       "actors": [
-        "짐 캐리",
-        "케이트 윈슬렛",
-        "커스틴 던스트",
-        "마크 러팔로",
-        "일라이저 우드"
+        "라미 말렉",
+        "러셀 크로우"
       ],
       "genres": [
-        "멜로/로맨스"
-      ],
-      "watchGrade": "15세관람가",
-      "runtime": 107,
-      "nations": [
-        "미국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/64/tn_DPF034355.jpg"
-    },
-    {
-      "rank": 9,
-      "movieCd": "20158492",
-      "name": "진격의 거인: 자유의 날개",
-      "openDate": "2015-12-10",
-      "audienceToday": 3579,
-      "audienceTotal": 25162,
-      "salesShare": 1.5,
-      "directors": [
-        "아라키 테츠로"
-      ],
-      "actors": [
-        "카지 유키",
-        "이시카와 유이",
-        "이노우에 마리나",
-        "카미야 히로시",
-        "오노 다이스케"
-      ],
-      "genres": [
-        "애니메이션",
-        "판타지"
+        "드라마",
+        "스릴러"
       ],
       "watchGrade": "15세이상관람가",
-      "runtime": 120,
-      "nations": [
-        "일본"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/63/tn_DPF034247.jpg"
-    },
-    {
-      "rank": 10,
-      "movieCd": "20263271",
-      "name": "미트 페어런츠 4",
-      "openDate": "2026-11-25",
-      "audienceToday": 3337,
-      "audienceTotal": 24118,
-      "salesShare": 1.1,
-      "directors": [
-        "존 햄버그"
-      ],
-      "actors": [
-        "로버트 드 니로",
-        "벤 스틸러",
-        "아리아나 그란데",
-        "오웬 윌슨"
-      ],
-      "genres": [
-        "코미디"
-      ],
-      "watchGrade": "12세이상관람가",
-      "runtime": 105,
+      "runtime": 148,
       "nations": [
         "미국"
       ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/61/tn_DPF034163.jpg"
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/62/tn_DPF034191.jpg"
     }
   ]
 }
