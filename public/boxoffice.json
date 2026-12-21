@@ -1,15 +1,74 @@
 {
-  "targetDate": "20261213",
-  "fetchedAt": "2026-12-14T12:48:43.116Z",
+  "targetDate": "20261220",
+  "fetchedAt": "2026-12-21T04:21:10.332Z",
   "movies": [
     {
       "rank": 1,
+      "movieCd": "20250808",
+      "name": "어벤져스: 둠스데이",
+      "openDate": "2026-12-16",
+      "audienceToday": 581014,
+      "audienceTotal": 2778012,
+      "salesShare": 74,
+      "directors": [
+        "안소니 루소",
+        "조 루소"
+      ],
+      "actors": [
+        "로버트 다우니 주니어",
+        "크리스 에반스",
+        "크리스 헴스워스",
+        "페드로 파스칼",
+        "톰 히들스턴"
+      ],
+      "genres": [
+        "액션",
+        "어드벤처",
+        "SF"
+      ],
+      "watchGrade": "12세이상관람가",
+      "runtime": 149,
+      "nations": [
+        "미국"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/65/tn_DPF034411.jpg"
+    },
+    {
+      "rank": 2,
+      "movieCd": "20262701",
+      "name": "듄: 파트 3",
+      "openDate": "2026-12-16",
+      "audienceToday": 130815,
+      "audienceTotal": 547781,
+      "salesShare": 19.1,
+      "directors": [
+        "드니 빌뇌브"
+      ],
+      "actors": [
+        "티모시 샬라메",
+        "젠데이아 콜먼",
+        "제이슨 모모아",
+        "플로렌스 퓨",
+        "레베카 퍼거슨"
+      ],
+      "genres": [
+        "액션"
+      ],
+      "watchGrade": "12세이상관람가",
+      "runtime": 150,
+      "nations": [
+        "미국"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/64/tn_DPF034343.jpg"
+    },
+    {
+      "rank": 3,
       "movieCd": "20268441",
       "name": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
       "openDate": "2026-12-03",
-      "audienceToday": 42310,
-      "audienceTotal": 343372,
-      "salesShare": 19.3,
+      "audienceToday": 18597,
+      "audienceTotal": 416334,
+      "salesShare": 2.2,
       "directors": [
         "와타나베 마사키"
       ],
@@ -31,13 +90,69 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/64/tn_DPF034290.jpg"
     },
     {
-      "rank": 2,
+      "rank": 4,
+      "movieCd": "20261807",
+      "name": "극장판 치이카와: 인어 섬의 비밀",
+      "openDate": "2026-09-30",
+      "audienceToday": 5929,
+      "audienceTotal": 3311835,
+      "salesShare": 0.7,
+      "directors": [
+        "오이카와 케이"
+      ],
+      "actors": [
+        "아오키 하루카",
+        "타나카 마코토",
+        "오자와 아리",
+        "이주은",
+        "손정민"
+      ],
+      "genres": [
+        "애니메이션"
+      ],
+      "watchGrade": "전체관람가",
+      "runtime": 98,
+      "nations": [
+        "일본"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/55/tn_DPF033835.jpg"
+    },
+    {
+      "rank": 5,
+      "movieCd": "20267848",
+      "name": "아기상어 크리스마스 스페셜: 산타 선발 대회",
+      "openDate": "2026-12-05",
+      "audienceToday": 4813,
+      "audienceTotal": 80302,
+      "salesShare": 0.5,
+      "directors": [
+        "변희선"
+      ],
+      "actors": [
+        "강은애",
+        "정재헌",
+        "전태열",
+        "이장원",
+        "조경이"
+      ],
+      "genres": [
+        "애니메이션"
+      ],
+      "watchGrade": "전체관람가",
+      "runtime": 50,
+      "nations": [
+        "한국"
+      ],
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/66/tn_DPK026783.jpg"
+    },
+    {
+      "rank": 6,
       "movieCd": "20247221",
       "name": "폭설",
       "openDate": "2026-11-18",
-      "audienceToday": 37508,
-      "audienceTotal": 1308068,
-      "salesShare": 17.7,
+      "audienceToday": 4646,
+      "audienceTotal": 1375336,
+      "salesShare": 0.6,
       "directors": [
         "박선우",
         "홍의정"
@@ -61,41 +176,36 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/62/tn_DPK026664.jpg"
     },
     {
-      "rank": 3,
-      "movieCd": "20261807",
-      "name": "극장판 치이카와: 인어 섬의 비밀",
-      "openDate": "2026-09-30",
-      "audienceToday": 19949,
-      "audienceTotal": 3289528,
-      "salesShare": 9.2,
+      "rank": 7,
+      "movieCd": "20268451",
+      "name": "유 캔 씨 에브리씽",
+      "openDate": "2026-12-09",
+      "audienceToday": 3356,
+      "audienceTotal": 73040,
+      "salesShare": 0.4,
       "directors": [
-        "오이카와 케이"
+        "네이선 필더",
+        "랜스 오펜하임"
       ],
-      "actors": [
-        "아오키 하루카",
-        "타나카 마코토",
-        "오자와 아리",
-        "이주은",
-        "손정민"
-      ],
+      "actors": [],
       "genres": [
-        "애니메이션"
+        "다큐멘터리"
       ],
-      "watchGrade": "전체관람가",
-      "runtime": 98,
+      "watchGrade": "15세이상관람가",
+      "runtime": 174,
       "nations": [
-        "일본"
+        "미국"
       ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/55/tn_DPF033835.jpg"
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/63/tn_DPB002007.jpg"
     },
     {
-      "rank": 4,
+      "rank": 8,
       "movieCd": "20264608",
       "name": "헥스: 마녀왕국",
       "openDate": "2026-11-25",
-      "audienceToday": 14590,
-      "audienceTotal": 340837,
-      "salesShare": 6.6,
+      "audienceToday": 2887,
+      "audienceTotal": 369452,
+      "salesShare": 0.3,
       "directors": [
         "폰 비라선손",
         "제이슨 핸드",
@@ -116,91 +226,13 @@
       "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/60/tn_DPF034101.jpg"
     },
     {
-      "rank": 5,
-      "movieCd": "20228313",
-      "name": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
-      "openDate": "2022-11-30",
-      "audienceToday": 12717,
-      "audienceTotal": 1322990,
-      "salesShare": 6.1,
-      "directors": [
-        "미키 타카히로"
-      ],
-      "actors": [
-        "미치에다 슌스케",
-        "후쿠모토 리코",
-        "후루카와 코토네",
-        "마츠모토 호노카"
-      ],
-      "genres": [
-        "멜로/로맨스"
-      ],
-      "watchGrade": "12세이상관람가",
-      "runtime": 121,
-      "nations": [
-        "일본"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/17/86/tn_DPF026057.jpg"
-    },
-    {
-      "rank": 6,
-      "movieCd": "20268451",
-      "name": "유 캔 씨 에브리씽",
-      "openDate": "2026-12-09",
-      "audienceToday": 12532,
-      "audienceTotal": 49199,
-      "salesShare": 6.2,
-      "directors": [
-        "네이선 필더",
-        "랜스 오펜하임"
-      ],
-      "actors": [],
-      "genres": [
-        "다큐멘터리"
-      ],
-      "watchGrade": "15세이상관람가",
-      "runtime": 174,
-      "nations": [
-        "미국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/63/tn_DPB002007.jpg"
-    },
-    {
-      "rank": 7,
-      "movieCd": "20267848",
-      "name": "아기상어 크리스마스 스페셜: 산타 선발 대회",
-      "openDate": "2026-12-05",
-      "audienceToday": 9857,
-      "audienceTotal": 63415,
-      "salesShare": 4.1,
-      "directors": [
-        "변희선"
-      ],
-      "actors": [
-        "강은애",
-        "정재헌",
-        "전태열",
-        "이장원",
-        "조경이"
-      ],
-      "genres": [
-        "애니메이션"
-      ],
-      "watchGrade": "전체관람가",
-      "runtime": 50,
-      "nations": [
-        "한국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/66/tn_DPK026783.jpg"
-    },
-    {
-      "rank": 8,
+      "rank": 9,
       "movieCd": "20268264",
       "name": "임영웅ㅣ아임 히어로 더 스타디움 2",
       "openDate": "2026-11-18",
-      "audienceToday": 4598,
-      "audienceTotal": 136615,
-      "salesShare": 5,
+      "audienceToday": 2434,
+      "audienceTotal": 147970,
+      "salesShare": 0.7,
       "directors": [
         "송두선",
         "오윤동"
@@ -219,62 +251,31 @@
       "posterUrl": null
     },
     {
-      "rank": 9,
-      "movieCd": "20269088",
-      "name": "듄: 파트 2 특별판",
-      "openDate": "2026-12-02",
-      "audienceToday": 4295,
-      "audienceTotal": 45357,
-      "salesShare": 3.8,
+      "rank": 10,
+      "movieCd": "20228313",
+      "name": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
+      "openDate": "2022-11-30",
+      "audienceToday": 1498,
+      "audienceTotal": 1341136,
+      "salesShare": 0.2,
       "directors": [
-        "드니 빌뇌브"
+        "미키 타카히로"
       ],
       "actors": [
-        "티모시 샬라메",
-        "젠데이아 콜먼",
-        "레베카 퍼거슨",
-        "조슈 브롤린",
-        "오스틴 버틀러"
+        "미치에다 슌스케",
+        "후쿠모토 리코",
+        "후루카와 코토네",
+        "마츠모토 호노카"
       ],
       "genres": [
-        "액션"
+        "멜로/로맨스"
       ],
       "watchGrade": "12세이상관람가",
-      "runtime": 175,
+      "runtime": 121,
       "nations": [
-        "미국"
+        "일본"
       ],
-      "posterUrl": null
-    },
-    {
-      "rank": 10,
-      "movieCd": "20267121",
-      "name": "헝거게임 50번째 추첨의 날",
-      "openDate": "2026-11-18",
-      "audienceToday": 3118,
-      "audienceTotal": 206429,
-      "salesShare": 1.5,
-      "directors": [
-        "프란시스 로렌스"
-      ],
-      "actors": [
-        "조셉 자다",
-        "맥케나 그레이스",
-        "엘 패닝",
-        "랄프 파인즈",
-        "제시 플레먼스"
-      ],
-      "genres": [
-        "액션",
-        "스릴러",
-        "어드벤처"
-      ],
-      "watchGrade": "15세이상관람가",
-      "runtime": 158,
-      "nations": [
-        "미국"
-      ],
-      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/19/60/tn_DPF034094.jpg"
+      "posterUrl": "http://file.koreafilm.or.kr/thm/02/99/17/86/tn_DPF026057.jpg"
     }
   ]
 }
